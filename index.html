@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html lang="uz" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPORT ZONE — Sport, Sifat va G'alaba Bir Manzilda</title>
+  <meta name="description" content="SPORT ZONE — Nike, Adidas, Puma, New Balance, Jordan, Under Armour va boshqa brendlarning krossovkalari, sport kiyimlari va anjomlari internet-do'koni." />
+
+  <!-- Google Fonts: Teko / Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    /* ========================================================================
+       1. DESIGN TOKENS & ATHLETIC COLOR PALETTE (DARK & LIGHT MODE)
+       ======================================================================== */
+    :root {
+      --sz-black: #0b0d11;
+      --sz-dark-gray: #181c24;
+      --sz-orange: #ff5500;
+      --sz-orange-hover: #e04800;
+      --sz-blue: #0ea5e9;
+      --sz-blue-hover: #0284c7;
+      --sz-bg: #f4f6f9;
+      --sz-surface: #ffffff;
+      --sz-surface-alt: #eef2f6;
+      --sz-text: #0b0d11;
+      --sz-text-muted: #526071;
+      --sz-border: #dce3ec;
+      --sz-shadow: 0 10px 28px -6px rgba(11, 13, 17, 0.08);
+      --sz-shadow-hover: 0 22px 40px -10px rgba(255, 85, 0, 0.22);
+      --sz-nav-bg: rgba(255, 255, 255, 0.94);
+      --sz-hero-bg: linear-gradient(125deg, #0b0d11 0%, #181c24 52%, #1e293b 100%);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --transition: all 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-bs-theme="dark"] {
+      --sz-bg: #0b0d11;
+      --sz-surface: #181c24;
+      --sz-surface-alt: #222834;
+      --sz-text: #f8fafc;
+      --sz-text-muted: #9aa5b8;
+      --sz-border: #2a3140;
+      --sz-shadow: 0 12px 30px -6px rgba(0, 0, 0, 0.5);
+      --sz-shadow-hover: 0 22px 42px -10px rgba(255, 85, 0, 0.28);
+      --sz-nav-bg: rgba(11, 13, 17, 0.94);
+      --sz-hero-bg: linear-gradient(125deg, #07080b 0%, #141820 55%, #1a2538 100%);
+    }
+
+    /* ========================================================================
+       2. GLOBAL BASE & TYPOGRAPHY
+       ======================================================================== */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--sz-bg);
+      color: var(--sz-text);
+      overflow-x: hidden;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    h1, h2, h3, h4, h5, h6, .brand-font {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .text-muted-sz { color: var(--sz-text-muted) !important; }
+    .text-orange { color: var(--sz-orange) !important; }
+    .text-athletic-blue { color: var(--sz-blue) !important; }
+
+    /* ========================================================================
+       3. STICKY NAVIGATION BAR
+       ======================================================================== */
+    .navbar-sportzone {
+      background: var(--sz-nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--sz-border);
+      padding: 0.7rem 0;
+      transition: var(--transition);
+      z-index: 1030;
+    }
+
+    .navbar-sportzone.scrolled {
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+      padding: 0.5rem 0;
+    }
+
+    .sz-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--sz-text);
+      text-decoration: none;
+    }
+
+    .sz-logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff5500, #ff7b00);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: 0 6px 16px rgba(255, 85, 0, 0.35);
+    }
+
+    .sz-nav-link {
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--sz-text) !important;
+      padding: 0.45rem 0.6rem !important;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .sz-nav-link:hover, .sz-nav-link.active {
+      color: var(--sz-orange) !important;
+      background-color: rgba(255, 85, 0, 0.1);
+    }
+
+    .btn-sz-orange {
+      background: linear-gradient(135deg, #ff5500 0%, #ff7700 100%);
+      border: none;
+      color: #fff !important;
+      font-weight: 700;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(255, 85, 0, 0.32);
+      transition: var(--transition);
+    }
+
+    .btn-sz-orange:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(255, 85, 0, 0.44);
+    }
+
+    .btn-sz-blue {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      border: none;
+      color: #fff !important;
+      font-weight: 700;
+      border-radius: 12px;
+      transition: var(--transition);
+    }
+
+    .btn-sz-blue:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .sz-icon-btn {
+      width: 39px;
+      height: 39px;
+      border-radius: 11px;
+      border: 1px solid var(--sz-border);
+      background: var(--sz-surface);
+      color: var(--sz-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .sz-icon-btn:hover {
+      border-color: var(--sz-orange);
+      color: var(--sz-orange);
+    }
+
+    .sz-count-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      min-width: 19px;
+      height: 19px;
+      border-radius: 999px;
+      background: var(--sz-orange);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+
+    @keyframes cartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.28); }
+      100% { transform: scale(1); }
+    }
+
+    .cart-bump {
+      animation: cartPop 0.35s ease;
+    }
+
+    /* ========================================================================
+       4. HERO SECTION
+       ======================================================================== */
+    .sz-hero {
+      background: var(--sz-hero-bg);
+      color: #ffffff;
+      padding: 4rem 0 4.5rem;
+      position: relative;
+      overflow: hidden;
+      border-bottom-left-radius: 34px;
+      border-bottom-right-radius: 34px;
+    }
+
+    .sz-hero-glow-orange {
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 85, 0, 0.28) 0%, rgba(255, 85, 0, 0) 70%);
+      top: -120px;
+      right: -80px;
+      pointer-events: none;
+    }
+
+    .sz-hero-glow-blue {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.22) 0%, rgba(14, 165, 233, 0) 70%);
+      bottom: -140px;
+      left: -80px;
+      pointer-events: none;
+    }
+
+    .sz-hero-title {
+      font-size: clamp(2.1rem, 4.4vw, 3.45rem);
+      font-weight: 800;
+      line-height: 1.1;
+      text-transform: uppercase;
+      animation: slideUpFade 0.65s ease forwards;
+    }
+
+    .sz-hero-img-wrap {
+      position: relative;
+      animation: floatHero 4.8s ease-in-out infinite;
+    }
+
+    .sz-hero-img-wrap img {
+      width: 100%;
+      border-radius: 24px;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatHero {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    /* ========================================================================
+       5. SURFACE PANELS, CATEGORIES & PRODUCT CARDS
+       ======================================================================== */
+    .sz-panel {
+      background: var(--sz-surface);
+      border: 1px solid var(--sz-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--sz-shadow);
+    }
+
+    .sz-category-card {
+      background: var(--sz-surface);
+      border: 1px solid var(--sz-border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+      height: 100%;
+      box-shadow: var(--sz-shadow);
+    }
+
+    .sz-category-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--sz-orange);
+      box-shadow: var(--sz-shadow-hover);
+    }
+
+    .sz-category-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .sz-category-card:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Product Cards */
+    .sz-product-card {
+      background: var(--sz-surface);
+      border: 1px solid var(--sz-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--sz-shadow);
+      transition: var(--transition);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sz-product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--sz-shadow-hover);
+      border-color: rgba(255, 85, 0, 0.45);
+    }
+
+    .sz-prod-img-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--sz-surface-alt);
+      cursor: pointer;
+    }
+
+    .sz-prod-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .sz-product-card:hover .sz-prod-img-box img {
+      transform: scale(1.07);
+    }
+
+    .sz-badges-stack {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      z-index: 3;
+    }
+
+    .badge-discount {
+      background: #ff5500;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 7px;
+    }
+
+    .badge-sz-new {
+      background: #0ea5e9;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.7rem;
+      padding: 0.24rem 0.55rem;
+      border-radius: 7px;
+    }
+
+    .badge-bestseller {
+      background: #0b0d11;
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      font-weight: 700;
+      font-size: 0.68rem;
+      padding: 0.24rem 0.55rem;
+      border-radius: 7px;
+    }
+
+    .sz-fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: var(--transition);
+    }
+
+    .sz-fav-btn:hover, .sz-fav-btn.active {
+      color: #ef4444;
+      transform: scale(1.1);
+    }
+
+    .color-swatch-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(128, 128, 128, 0.5);
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .color-swatch-dot.selected {
+      outline: 2px solid var(--sz-orange);
+      outline-offset: 2px;
+    }
+
+    .sz-price-current {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--sz-orange);
+    }
+
+    .sz-price-old {
+      font-size: 0.82rem;
+      text-decoration: line-through;
+      color: var(--sz-text-muted);
+    }
+
+    /* Deal Countdown Box */
+    .countdown-box {
+      background: linear-gradient(135deg, #0b0d11 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 85, 0, 0.35);
+    }
+
+    .countdown-digit {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 0.5rem 0.75rem;
+      min-width: 58px;
+      text-align: center;
+    }
+
+    /* Form Controls */
+    .form-control, .form-select {
+      background-color: var(--sz-surface-alt);
+      border: 1px solid var(--sz-border);
+      color: var(--sz-text);
+      border-radius: 11px;
+      font-size: 0.9rem;
+    }
+
+    .form-control:focus, .form-select:focus {
+      background-color: var(--sz-surface);
+      border-color: var(--sz-orange);
+      box-shadow: 0 0 0 3px rgba(255, 85, 0, 0.16);
+      color: var(--sz-text);
+    }
+
+    /* Footer */
+    .sz-footer {
+      background: #07090d;
+      color: #cbd5e1;
+      padding: 4rem 0 2rem;
+      margin-top: 5rem;
+      border-top: 1px solid #1e293b;
+    }
+
+    .sz-footer a {
+      color: #94a3b8;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .sz-footer a:hover { color: #ff5500; }
+
+    .sz-toast-wrap {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 1095;
+    }
+
+    .detail-angle-thumb {
+      width: 76px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      opacity: 0.65;
+      transition: all 0.2s ease;
+    }
+
+    .detail-angle-thumb.active, .detail-angle-thumb:hover {
+      border-color: var(--sz-orange);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. STICKY RESPONSIVE NAVBAR
+       ======================================================================== -->
+  <nav class="navbar navbar-expand-xl sticky-top navbar-sportzone" id="szNavbar">
+    <div class="container-fluid px-3 px-lg-4">
+      <!-- Brand Logo -->
+      <a class="sz-logo" href="#homeHero">
+        <span class="sz-logo-badge"><i class="bi bi-trophy-fill"></i></span>
+        <span>SPORT <span class="text-orange">ZONE</span></span>
+      </a>
+
+      <!-- Mobile Quick Buttons -->
+      <div class="d-flex align-items-center gap-2 d-xl-none">
+        <button class="sz-icon-btn" onclick="toggleTheme()" title="Tema">
+          <i class="bi bi-sun-fill text-warning" id="themeIconMob"></i>
+        </button>
+        <button class="sz-icon-btn" onclick="openFavoritesModal()" title="Sevimlilar">
+          <i class="bi bi-heart-fill text-danger"></i>
+          <span class="sz-count-badge" id="favCountMob">0</span>
+        </button>
+        <button class="sz-icon-btn" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" id="cartBtnMob" title="Savatcha">
+          <i class="bi bi-bag-fill text-info"></i>
+          <span class="sz-count-badge" id="cartCountMob">0</span>
+        </button>
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#szNavCollapse">
+          <i class="bi bi-list fs-2"></i>
+        </button>
+      </div>
+
+      <!-- Nav Links & Action Controls -->
+      <div class="collapse navbar-collapse" id="szNavCollapse">
+        <ul class="navbar-nav mx-auto mb-2 mb-xl-0 align-items-xl-center">
+          <li class="nav-item"><a class="nav-link sz-nav-link" href="#homeHero" data-i18n="nav_home">Bosh sahifa</a></li>
+          <li class="nav-item"><a class="nav-link sz-nav-link" href="#productsSection" onclick="resetProductFilters()" data-i18n="nav_all">Barcha mahsulotlar</a></li>
+          <li class="nav-item"><a class="nav-link sz-nav-link" href="#productsSection" onclick="quickFilterCategory('Krossovkalar')" data-i18n="nav_sneakers">Krossovkalar</a></li>
+          <li class="nav-item"><a class="nav-link sz-nav-link" href="#productsSection" onclick="quickFilterCategory('Erkaklar sport kiyimlari')" data-i18n="nav_wear">Sport kiyimlari</a></li>
+          <li class="nav-item"><a class="nav-link sz-nav-link" href="#productsSection" onclick="quickFilterCategory('Futbol butsalari')" data-i18n="nav_football">Futbol anjomlari</a></li>
+          <li class="nav-item"><a class="nav-link sz-nav-link" href="#productsSection" onclick="quickFilterCategory('Fitness anjomlari')" data-i18n="nav_gear">Sport jihozlari</a></li>
+          <li class="nav-item"><a class="nav-link sz-nav-link" href="#discountsSection" data-i18n="nav_discounts">Chegirmalar</a></li>
+          <li class="nav-item"><a class="nav-link sz-nav-link" href="#aboutSection" data-i18n="nav_about">Biz haqimizda</a></li>
+          <li class="nav-item"><a class="nav-link sz-nav-link" href="#contactSection" data-i18n="nav_contact">Aloqa</a></li>
+        </ul>
+
+        <!-- Right Controls -->
+        <div class="d-flex flex-wrap align-items-center gap-2 mt-2 mt-xl-0">
+          <!-- Quick Search Focus -->
+          <button class="sz-icon-btn" onclick="focusProductSearch()" title="Qidiruv">
+            <i class="bi bi-search"></i>
+          </button>
+
+          <!-- Language Switcher -->
+          <div class="dropdown">
+            <button class="btn btn-sm border rounded-3 px-2.5 py-2 fw-bold d-flex align-items-center gap-1" style="background: var(--sz-surface); color: var(--sz-text);" type="button" data-bs-toggle="dropdown">
+              <i class="bi bi-translate text-info"></i>
+              <span id="langLabel">UZ</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3">
+              <li><button class="dropdown-item fw-semibold" onclick="setLang('uz')">🇺🇿 O'zbekcha (UZ)</button></li>
+              <li><button class="dropdown-item fw-semibold" onclick="setLang('ru')">🇷🇺 Русский (RU)</button></li>
+              <li><button class="dropdown-item fw-semibold" onclick="setLang('eng')">🇬🇧 English (ENG)</button></li>
+            </ul>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button class="sz-icon-btn d-none d-xl-inline-flex" onclick="toggleTheme()" title="Tungi / Kunduzgi rejim">
+            <i class="bi bi-sun-fill text-warning" id="themeIconDesk"></i>
+          </button>
+
+          <!-- Favorites -->
+          <button class="sz-icon-btn d-none d-xl-inline-flex" onclick="openFavoritesModal()" title="Sevimlilar">
+            <i class="bi bi-heart-fill text-danger"></i>
+            <span class="sz-count-badge" id="favCountDesk">0</span>
+          </button>
+
+          <!-- Cart Offcanvas Trigger -->
+          <button class="btn btn-sz-orange px-3 py-2 d-none d-xl-inline-flex align-items-center gap-2 position-relative" id="cartBtnDesk" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+            <i class="bi bi-bag-check-fill"></i>
+            <span data-i18n="nav_cart">Savatcha</span>
+            <span class="badge bg-dark text-white rounded-pill" id="cartCountDesk">0</span>
+          </button>
+
+          <!-- Auth / Profile -->
+          <button class="btn btn-outline-info rounded-3 fw-semibold px-3 py-2" id="szAuthBtn" onclick="openAuthOrProfile()">
+            <i class="bi bi-person-circle me-1"></i> <span data-i18n="nav_login">Kirish</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       2. HERO SECTION
+       ======================================================================== -->
+  <header class="sz-hero" id="homeHero">
+    <div class="sz-hero-glow-orange"></div>
+    <div class="sz-hero-glow-blue"></div>
+    <div class="container position-relative">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-6">
+          <span class="badge bg-warning text-dark fw-bold px-3 py-2 rounded-pill mb-3">
+            <i class="bi bi-lightning-charge-fill me-1"></i> <span data-i18n="hero_badge">2026 PRO SPORT KOLLEKSIYASI</span>
+          </span>
+          <h1 class="sz-hero-title mb-3" data-i18n="hero_title">SPORT BILAN YASHA. G'ALABA SARI INTIL!</h1>
+          <p class="lead text-white-50 mb-4" style="max-width: 560px;" data-i18n="hero_subtitle">
+            Eng mashhur sport brendlari, zamonaviy sport kiyimlari va sifatli anjomlar — barchasi SPORT ZONE'da!
+          </p>
+          <div class="d-flex flex-wrap gap-2 gap-sm-3">
+            <a href="#productsSection" class="btn btn-sz-orange btn-lg px-4 rounded-4">
+              <i class="bi bi-bag-plus-fill me-2"></i><span data-i18n="btn_shop_now">Xarid qilish</span>
+            </a>
+            <a href="#discountsSection" class="btn btn-sz-blue btn-lg px-4 rounded-4">
+              <i class="bi bi-percent me-2"></i><span data-i18n="btn_see_discounts">Chegirmalarni ko'rish</span>
+            </a>
+            <a href="#newCollectionsSection" class="btn btn-outline-light btn-lg fw-bold px-4 rounded-4">
+              <i class="bi bi-stars me-2"></i><span data-i18n="btn_new_col">Yangi kolleksiya</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="sz-hero-img-wrap">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1100&q=85"
+                 alt="SPORT ZONE Athletic Sneaker Showcase"
+                 onerror="handleProdImgError(this, 'SPORT ZONE PRO')">
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       3. 12 CATEGORIES SECTION
+       ======================================================================== -->
+  <section class="container mt-5 pt-3" id="categoriesSection">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div>
+        <span class="badge bg-info bg-opacity-15 text-info fw-bold mb-1">CATEGORIES</span>
+        <h2 class="fw-extrabold mb-0" data-i18n="sec_categories">Sport kategoriyalari</h2>
+      </div>
+      <a href="#productsSection" onclick="resetProductFilters()" class="btn btn-sm btn-outline-secondary rounded-3 fw-semibold" data-i18n="btn_all_products">Barcha mahsulotlar</a>
+    </div>
+    <div class="row g-3" id="categoriesGrid"></div>
+  </section>
+
+  <!-- ========================================================================
+       4. DEAL OF THE WEEK (HAFTA TAKLIFI WITH COUNTDOWN TIMER)
+       ======================================================================== -->
+  <section class="container mt-5 pt-3" id="discountsSection">
+    <div class="countdown-box p-4 p-md-5 shadow-lg">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge bg-danger fw-bold px-3 py-2 rounded-pill mb-2">
+            <i class="bi bi-fire me-1"></i> <span data-i18n="deal_badge">HAFTA TAKLIFI (DEMO AKSIYA)</span>
+          </span>
+          <h2 class="fw-extrabold text-white mb-2" data-i18n="deal_title">Chegirmadagi sport tovarlari — 50% gacha!</h2>
+          <p class="text-white-50 small mb-3" data-i18n="deal_sub">
+            Aksiya tugashiga oz vaqt qoldi. Eslatma: saytdagi chegirma va narxlar namuna (demo) ko'rsatkichlaridir.
+          </p>
+          <button class="btn btn-sz-orange px-4 py-2.5 fw-bold" onclick="filterDiscountsOnly()">
+            <i class="bi bi-tag-fill me-2"></i><span data-i18n="btn_view_discounted">Chegirmali mahsulotlarni ko'rish</span>
+          </button>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="d-flex justify-content-lg-end gap-2 gap-sm-3" id="countdownTimerBox">
+            <div class="countdown-digit">
+              <div class="fs-3 fw-extrabold text-warning" id="cdDays">02</div>
+              <div class="text-white-50" style="font-size:0.7rem;">KUN</div>
+            </div>
+            <div class="countdown-digit">
+              <div class="fs-3 fw-extrabold text-warning" id="cdHours">14</div>
+              <div class="text-white-50" style="font-size:0.7rem;">SOAT</div>
+            </div>
+            <div class="countdown-digit">
+              <div class="fs-3 fw-extrabold text-warning" id="cdMins">38</div>
+              <div class="text-white-50" style="font-size:0.7rem;">DAQ</div>
+            </div>
+            <div class="countdown-digit">
+              <div class="fs-3 fw-extrabold text-warning" id="cdSecs">45</div>
+              <div class="text-white-50" style="font-size:0.7rem;">SON</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. NEW COLLECTIONS (YANGI KOLLEKSIYALAR WITH NEW BADGE AT TOP)
+       ======================================================================== -->
+  <section class="container mt-5 pt-3" id="newCollectionsSection">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <div>
+        <span class="badge bg-info text-white fw-bold mb-1">NEW DROP</span>
+        <h2 class="fw-extrabold mb-0" data-i18n="sec_new_collections">Yangi kolleksiyalar</h2>
+      </div>
+      <div class="d-flex flex-wrap gap-1">
+        <button class="btn btn-sm btn-outline-info rounded-3 fw-semibold" onclick="quickFilterBrand('Nike')">Nike</button>
+        <button class="btn btn-sm btn-outline-info rounded-3 fw-semibold" onclick="quickFilterBrand('Adidas')">Adidas Originals</button>
+        <button class="btn btn-sm btn-outline-info rounded-3 fw-semibold" onclick="quickFilterBrand('Puma')">Puma Sport</button>
+        <button class="btn btn-sm btn-outline-info rounded-3 fw-semibold" onclick="quickFilterBrand('Jordan')">Jordan</button>
+      </div>
+    </div>
+    <div class="row g-4" id="newCollectionsGrid"></div>
+  </section>
+
+  <!-- ========================================================================
+       6. BESTSELLERS CAROUSEL (ENG KO'P SOTILGAN MAHSULOTLAR)
+       ======================================================================== -->
+  <section class="container mt-5 pt-3" id="bestsellersSection">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <span class="badge bg-warning text-dark fw-bold mb-1"><i class="bi bi-award-fill me-1"></i>TOP SALES</span>
+        <h2 class="fw-extrabold mb-0" data-i18n="sec_bestsellers">Eng ko'p sotilgan mahsulotlar</h2>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-sm btn-outline-secondary rounded-3" onclick="scrollBestsellers(-1)"><i class="bi bi-chevron-left"></i></button>
+        <button class="btn btn-sm btn-outline-secondary rounded-3" onclick="scrollBestsellers(1)"><i class="bi bi-chevron-right"></i></button>
+      </div>
+    </div>
+    <div class="row g-4" id="bestsellersGrid"></div>
+  </section>
+
+  <!-- ========================================================================
+       7. FULL CATALOG WITH SEARCH, MULTI-FILTERS & SORTING (32 PRODUCTS)
+       ======================================================================== -->
+  <section class="container mt-5 pt-4" id="productsSection">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+      <div>
+        <span class="badge bg-warning bg-opacity-20 text-orange fw-bold mb-1">CATALOG</span>
+        <h2 class="fw-extrabold mb-0"><span data-i18n="sec_catalog">Barcha sport mahsulotlari</span> <span class="badge bg-dark text-warning ms-2" id="prodTotalBadge">32</span></h2>
+      </div>
+
+      <!-- Sort Selector -->
+      <div class="d-flex align-items-center gap-2">
+        <label class="small text-muted-sz text-nowrap fw-semibold" data-i18n="lbl_sort">Saralash:</label>
+        <select class="form-select form-select-sm" style="width: 205px;" id="prodSortSelect" onchange="applyProductFilters()">
+          <option value="newest">Eng yangi (NEW)</option>
+          <option value="bestseller">Eng ko'p sotilgan</option>
+          <option value="price-asc">Narx: Arzonidan qimmatiga</option>
+          <option value="price-desc">Narx: Qimmatidan arzoniga</option>
+          <option value="rating-desc">Eng yuqori reyting</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Search & Filter Panel -->
+    <div class="sz-panel p-3 p-md-4 mb-4">
+      <div class="row g-3">
+        <!-- Search Input -->
+        <div class="col-12 col-md-4">
+          <label class="form-label small fw-bold" data-i18n="lbl_search">Qidiruv (nomi, brendi, kategoriya)</label>
+          <div class="input-group">
+            <span class="input-group-text bg-transparent"><i class="bi bi-search text-orange"></i></span>
+            <input type="text" class="form-control" id="filterSearchText" placeholder="Masalan: Air Max, Predator, Yoga..." oninput="applyProductFilters()">
+          </div>
+        </div>
+
+        <!-- Brand -->
+        <div class="col-6 col-md-2">
+          <label class="form-label small fw-bold" data-i18n="lbl_brand">Brend</label>
+          <select class="form-select" id="filterBrand" onchange="applyProductFilters()">
+            <option value="">Barchasi</option>
+          </select>
+        </div>
+
+        <!-- Category -->
+        <div class="col-6 col-md-3">
+          <label class="form-label small fw-bold" data-i18n="lbl_category">Kategoriya</label>
+          <select class="form-select" id="filterCategory" onchange="applyProductFilters()">
+            <option value="">Barchasi</option>
+          </select>
+        </div>
+
+        <!-- Size -->
+        <div class="col-6 col-md-1">
+          <label class="form-label small fw-bold" data-i18n="lbl_size">O'lcham</label>
+          <select class="form-select" id="filterSize" onchange="applyProductFilters()">
+            <option value="">All</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="40">40</option>
+            <option value="41">41</option>
+            <option value="42">42</option>
+            <option value="43">43</option>
+            <option value="44">44</option>
+          </select>
+        </div>
+
+        <!-- Color -->
+        <div class="col-6 col-md-2">
+          <label class="form-label small fw-bold" data-i18n="lbl_color">Rang</label>
+          <select class="form-select" id="filterColor" onchange="applyProductFilters()">
+            <option value="">Barchasi</option>
+            <option value="Qora">Qora</option>
+            <option value="Oq">Oq</option>
+            <option value="Orange">Orange</option>
+            <option value="Ko'k">Ko'k</option>
+            <option value="Qizil">Qizil</option>
+          </select>
+        </div>
+
+        <!-- Min Price -->
+        <div class="col-6 col-md-2">
+          <label class="form-label small fw-bold" data-i18n="lbl_min_price">Min narx</label>
+          <input type="number" class="form-control" id="filterMinPrice" placeholder="0" oninput="applyProductFilters()">
+        </div>
+
+        <!-- Max Price -->
+        <div class="col-6 col-md-2">
+          <label class="form-label small fw-bold" data-i18n="lbl_max_price">Max narx</label>
+          <input type="number" class="form-control" id="filterMaxPrice" placeholder="5 000 000" oninput="applyProductFilters()">
+        </div>
+
+        <!-- Min Rating -->
+        <div class="col-6 col-md-2">
+          <label class="form-label small fw-bold" data-i18n="lbl_rating">Reyting</label>
+          <select class="form-select" id="filterRating" onchange="applyProductFilters()">
+            <option value="0">Barchasi</option>
+            <option value="4.5">4.5+ ★</option>
+            <option value="4.8">4.8+ ★</option>
+          </select>
+        </div>
+
+        <!-- Toggles: Discount & In Stock -->
+        <div class="col-6 col-md-3 d-flex flex-column justify-content-end">
+          <div class="form-check form-switch mb-1">
+            <input class="form-check-input" type="checkbox" id="filterDiscountOnly" onchange="applyProductFilters()">
+            <label class="form-check-label small fw-semibold" for="filterDiscountOnly" data-i18n="lbl_discount_only">Faqat chegirmadagilar</label>
+          </div>
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="filterInStockOnly" onchange="applyProductFilters()">
+            <label class="form-check-label small fw-semibold" for="filterInStockOnly" data-i18n="lbl_in_stock">Sotuvda mavjud</label>
+          </div>
+        </div>
+
+        <!-- Reset Button -->
+        <div class="col-12 col-md-3 d-flex align-items-end justify-content-md-end">
+          <button type="button" class="btn btn-outline-danger rounded-3 w-100 fw-semibold" onclick="resetProductFilters()">
+            <i class="bi bi-arrow-counterclockwise me-1"></i><span data-i18n="btn_reset_filters">Filtrlarni tozalash</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="row g-4" id="productsCatalogGrid"></div>
+  </section>
+
+  <!-- ========================================================================
+       8. SHIPPING & DEMO ORDER TRACKER (YETKAZIB BERISH VA KUZATISH)
+       ======================================================================== -->
+  <section class="container mt-5 pt-4" id="shippingSection">
+    <div class="sz-panel p-4 p-lg-5">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <span class="badge bg-info bg-opacity-15 text-info fw-bold mb-2">DELIVERY & TRACKING</span>
+          <h2 class="fw-extrabold mb-3" data-i18n="sec_shipping">Yetkazib berish va buyurtmani kuzatish</h2>
+          <p class="text-muted-med small mb-4">
+            Toshkent shahri va O'zbekistonning barcha viloyatlariga tezkor yetkazib berish xizmati (demo ma'lumotlar).
+          </p>
+
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6">
+              <div class="p-3 rounded-4 border h-100" style="background: var(--sz-surface-alt);">
+                <div class="fw-bold text-orange mb-1"><i class="bi bi-geo-alt-fill me-1"></i>Toshkent shahri</div>
+                <div class="small fw-bold">1–24 soat ichida (demo)</div>
+                <div class="small text-muted-med">Narxi: 25 000 so'm (demo)</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 rounded-4 border h-100" style="background: var(--sz-surface-alt);">
+                <div class="fw-bold text-athletic-blue mb-1"><i class="bi bi-truck me-1"></i>Viloyatlarga</div>
+                <div class="small fw-bold">1–3 ish kuni ichida (demo)</div>
+                <div class="small text-muted-med">Narxi: 45 000 so'm (demo)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Demo Order Tracker -->
+        <div class="col-lg-6">
+          <div class="p-4 rounded-4 border" style="background: var(--sz-surface-alt);">
+            <h5 class="fw-bold mb-2"><i class="bi bi-box-seam text-orange me-2"></i>Buyurtma holatini tekshirish (Demo)</h5>
+            <div class="input-group mb-3">
+              <input type="text" class="form-control" id="trackOrderInput" placeholder="Masalan: SZ-1048 yoki ixtiyoriy raqam">
+              <button class="btn btn-sz-blue px-3" onclick="trackDemoOrder()">Kuzatish</button>
+            </div>
+
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              <button class="btn btn-xs btn-sm btn-outline-secondary rounded-3" onclick="setDemoTrackerStage(0)">1. Qabul qilindi</button>
+              <button class="btn btn-xs btn-sm btn-outline-secondary rounded-3" onclick="setDemoTrackerStage(1)">2. Tayyorlanmoqda</button>
+              <button class="btn btn-xs btn-sm btn-outline-secondary rounded-3" onclick="setDemoTrackerStage(2)">3. Yo'lda</button>
+              <button class="btn btn-xs btn-sm btn-outline-secondary rounded-3" onclick="setDemoTrackerStage(3)">4. Yetkazib berildi</button>
+            </div>
+
+            <div class="progress rounded-pill mb-3" style="height: 10px;">
+              <div class="progress-bar bg-warning" id="trackerProgressBar" role="progressbar" style="width: 50%;"></div>
+            </div>
+            <div class="fw-bold small text-orange" id="trackerStatusLabel">Holat: Tayyorlanmoqda (Demo buyurtma #SZ-1048)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       9. ABOUT, DEMO TESTIMONIALS, FAQ & CONTACT
+       ======================================================================== -->
+  <section class="container mt-5 pt-4" id="aboutSection">
+    <div class="row g-4">
+      <!-- About -->
+      <div class="col-lg-6">
+        <div class="sz-panel p-4 h-100">
+          <span class="badge bg-warning bg-opacity-20 text-orange fw-bold mb-2" data-i18n="nav_about">Biz haqimizda</span>
+          <h3 class="fw-extrabold mb-3">SPORT ZONE — Professional sport ekotizimi</h3>
+          <p class="text-muted-med small mb-3">
+            Biz havaskor va professional sportchilar uchun jahonning yetakchi sport brendlari mahsulotlarini qulay narxlarda taqdim etamiz. Krossovkalar, futbol butsalaridan tortib fitness anjomlarigacha barchasi bir joyda.
+          </p>
+          <div class="row g-2 small fw-semibold">
+            <div class="col-6"><i class="bi bi-check-circle-fill text-orange me-1"></i>10+ mashhur brend</div>
+            <div class="col-6"><i class="bi bi-check-circle-fill text-orange me-1"></i>32+ xil mahsulot</div>
+            <div class="col-6"><i class="bi bi-check-circle-fill text-athletic-blue me-1"></i>Qulay o'lcham tanlovi</div>
+            <div class="col-6"><i class="bi bi-check-circle-fill text-athletic-blue me-1"></i>Tezkor qo'llab-quvvatlash</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Demo Testimonials Carousel -->
+      <div class="col-lg-6">
+        <div class="sz-panel p-4 h-100 d-flex flex-column justify-content-between">
+          <div>
+            <span class="badge bg-info bg-opacity-15 text-info fw-bold mb-2">MIJOZLAR FIKRLARI (DEMO)</span>
+            <h4 class="fw-bold mb-2">Xaridorlar izohlari <small class="text-muted-med fw-normal fs-6">(Demo)</small></h4>
+            <div id="szTestimonialsCarousel" class="carousel slide" data-bs-ride="carousel">
+              <div class="carousel-inner" id="szTestimonialsInner"></div>
+              <div class="d-flex gap-2 mt-3">
+                <button class="btn btn-sm btn-outline-secondary rounded-3" type="button" data-bs-target="#szTestimonialsCarousel" data-bs-slide="prev"><i class="bi bi-chevron-left"></i></button>
+                <button class="btn btn-sm btn-outline-secondary rounded-3" type="button" data-bs-target="#szTestimonialsCarousel" data-bs-slide="next"><i class="bi bi-chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ & CONTACT -->
+  <section class="container mt-5 pt-4" id="contactSection">
+    <div class="row g-4">
+      <!-- FAQ -->
+      <div class="col-lg-6">
+        <h3 class="fw-extrabold mb-3" data-i18n="sec_faq">Ko'p beriladigan savollar (FAQ)</h3>
+        <div class="accordion" id="szFaqAccordion"></div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="col-lg-6">
+        <div class="sz-panel p-4">
+          <h3 class="fw-extrabold mb-2" data-i18n="nav_contact">Aloqa</h3>
+          <p class="small text-muted-med mb-3">Savol yoki taklifingiz bormi? Bizga yozing.</p>
+          <form id="szContactForm" onsubmit="submitSzContact(event)">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Ismingiz *</label>
+                <input type="text" class="form-control" id="szCName" required placeholder="Ismingiz">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Telefon raqamingiz *</label>
+                <input type="tel" class="form-control" id="szCPhone" required placeholder="+998 90 123 45 67">
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-semibold">Xabar *</label>
+                <textarea class="form-control" id="szCMsg" rows="3" required placeholder="Xabaringizni kiriting..."></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-sz-orange w-100 py-2.5 fw-bold">
+                  <i class="bi bi-send-fill me-2"></i>Xabar yuborish
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       10. PROFESSIONAL FOOTER
+       ======================================================================== -->
+  <footer class="sz-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="sz-logo text-white mb-3" href="#homeHero">
+            <span class="sz-logo-badge"><i class="bi bi-trophy-fill"></i></span>
+            <span>SPORT <span class="text-orange">ZONE</span></span>
+          </a>
+          <p class="small text-secondary mb-3">
+            SPORT ZONE — sport, sifat va g'alaba bir manzilda. Krossovkalar, sport kiyimlari, futbol va fitness jihozlari.
+          </p>
+          <div class="d-flex gap-2">
+            <a href="https://t.me" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm rounded-3 d-inline-flex align-items-center"><i class="bi bi-telegram me-1"></i>Telegram</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm rounded-3 d-inline-flex align-items-center"><i class="bi bi-instagram me-1"></i>Instagram</a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm rounded-3 d-inline-flex align-items-center"><i class="bi bi-youtube me-1"></i>YouTube</a>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <h6 class="text-white fw-bold mb-3">Kategoriyalar</h6>
+          <a onclick="quickFilterCategory('Krossovkalar')" href="#productsSection">Krossovkalar</a>
+          <a onclick="quickFilterCategory('Erkaklar sport kiyimlari')" href="#productsSection">Sport kiyimlari</a>
+          <a onclick="quickFilterCategory('Futbol butsalari')" href="#productsSection">Futbol anjomlari</a>
+          <a onclick="quickFilterCategory('Fitness anjomlari')" href="#productsSection">Fitness jihozlari</a>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <h6 class="text-white fw-bold mb-3">Ma'lumotlar</h6>
+          <a href="#aboutSection">Biz haqimizda</a>
+          <a href="#shippingSection">Yetkazib berish shartlari</a>
+          <a href="#contactSection">Qaytarish shartlari</a>
+          <a href="#contactSection">Aloqa</a>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+          <h6 class="text-white fw-bold mb-3">Aloqa</h6>
+          <p class="small text-secondary mb-2"><i class="bi bi-telephone-fill text-orange me-2"></i>+998 (71) 209-77-77</p>
+          <p class="small text-secondary mb-2"><i class="bi bi-envelope-fill text-orange me-2"></i>support@sportzone.uz</p>
+          <p class="small text-secondary mb-0"><i class="bi bi-geo-alt-fill text-orange me-2"></i>Toshkent sh., Bunyodkor shoh ko'chasi, 12</p>
+        </div>
+      </div>
+
+      <hr class="border-secondary my-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center small text-secondary gap-2">
+        <div>© 2026 SPORT ZONE. Barcha huquqlar himoyalangan.</div>
+        <div>Demo rejim: narxlar, chegirmalar va buyurtmalar namuna sifatida ishlaydi.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       11. SHOPPING CART OFFCANVAS (SAVATCHA)
+       ======================================================================== -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" style="background: var(--sz-surface); color: var(--sz-text); width: min(440px, 100vw);">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title fw-bold"><i class="bi bi-bag-check-fill text-orange me-2"></i><span data-i18n="cart_title">Savatcha</span></h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column justify-content-between" id="cartOffcanvasBody"></div>
+  </div>
+
+  <!-- ========================================================================
+       12. MODALS: PRODUCT DETAILS, CHECKOUT, FAVORITES, AUTH & PROFILE
+       ======================================================================== -->
+
+  <!-- PRODUCT DETAILS MODAL -->
+  <div class="modal fade" id="productDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 rounded-4 shadow-lg" style="background: var(--sz-surface); color: var(--sz-text);">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold" id="prodDetailModalTitle">Mahsulot tafsilotlari</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4" id="prodDetailModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 rounded-4 shadow-lg" style="background: var(--sz-surface); color: var(--sz-text);">
+        <div class="modal-header border-bottom">
+          <div>
+            <h5 class="modal-title fw-bold"><i class="bi bi-credit-card-2-front-fill text-orange me-2"></i>Buyurtmani rasmiylashtirish (Demo)</h5>
+            <small class="text-muted-med">Haqiqiy to'lov shlyuzi ulanmagan — bu demo buyurtma rasmiylashtirish oynasi.</small>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="checkoutForm" onsubmit="submitCheckoutOrder(event)">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Ism *</label>
+                <input type="text" class="form-control" id="coFirstName" required placeholder="Ism">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Familiya *</label>
+                <input type="text" class="form-control" id="coLastName" required placeholder="Familiya">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Telefon raqami *</label>
+                <input type="tel" class="form-control" id="coPhone" required placeholder="+998 90 123 45 67">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Email *</label>
+                <input type="email" class="form-control" id="coEmail" required placeholder="name@example.uz">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Viloyat *</label>
+                <select class="form-select" id="coRegion" required>
+                  <option value="Toshkent shahri">Toshkent shahri</option>
+                  <option value="Toshkent viloyati">Toshkent viloyati</option>
+                  <option value="Samarqand">Samarqand</option>
+                  <option value="Buxoro">Buxoro</option>
+                  <option value="Andijon">Andijon</option>
+                  <option value="Farg'ona">Farg'ona</option>
+                  <option value="Namangan">Namangan</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Tuman *</label>
+                <input type="text" class="form-control" id="coDistrict" required placeholder="Masalan: Yunusobod tumani">
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-semibold">To'liq manzil *</label>
+                <input type="text" class="form-control" id="coAddress" required placeholder="Ko'cha, uy, xonadon">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Yetkazib berish usuli *</label>
+                <select class="form-select" id="coDeliveryMethod" required>
+                  <option value="Kuryer orqali">Kuryer orqali</option>
+                  <option value="Do'kondan olib ketish">Do'kondan olib ketish</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">To'lov usuli (Demo) *</label>
+                <select class="form-select" id="coPaymentMethod" required>
+                  <option value="Naqd pul">Naqd pul</option>
+                  <option value="Karta orqali">Karta orqali (Demo)</option>
+                  <option value="Yetkazib berilganda to'lash">Yetkazib berilganda to'lash</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-semibold">Qo'shimcha izoh</label>
+                <textarea class="form-control" id="coNotes" rows="2" placeholder="Kuryer uchun izoh..."></textarea>
+              </div>
+              <div class="col-12">
+                <div class="p-3 rounded-3 border d-flex justify-content-between align-items-center" style="background: var(--sz-surface-alt);">
+                  <span class="fw-bold">Buyurtma jami summasi:</span>
+                  <span class="fs-5 fw-extrabold text-orange" id="coTotalSummary">0 so'm</span>
+                </div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-sz-orange btn-lg w-100 fw-bold">
+                  Buyurtmani tasdiqlash
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAVORITES MODAL -->
+  <div class="modal fade" id="favoritesModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 rounded-4 shadow-lg" style="background: var(--sz-surface); color: var(--sz-text);">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold"><i class="bi bi-heart-fill text-danger me-2"></i>Sevimli mahsulotlar</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-4" id="favoritesModalGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL (LOGIN / REGISTER) -->
+  <div class="modal fade" id="szAuthModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow-lg" style="background: var(--sz-surface); color: var(--sz-text);">
+        <div class="modal-header border-0 pb-0">
+          <ul class="nav nav-pills nav-justified w-100 bg-body-secondary p-1 rounded-3">
+            <li class="nav-item"><button class="nav-link active fw-bold rounded-3" id="szTabLogin" onclick="switchSzAuthTab('login')">Kirish</button></li>
+            <li class="nav-item"><button class="nav-link fw-bold rounded-3" id="szTabRegister" onclick="switchSzAuthTab('register')">Ro'yxatdan o'tish</button></li>
+          </ul>
+          <button type="button" class="btn-close ms-2" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="szLoginForm" onsubmit="handleSzLogin(event)">
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Telefon raqami yoki Email *</label>
+              <input type="text" class="form-control" id="szLoginId" required placeholder="+998 90 123 45 67">
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Parol *</label>
+              <div class="input-group">
+                <input type="password" class="form-control" id="szLoginPass" required placeholder="••••••••">
+                <button class="btn btn-outline-secondary" type="button" onclick="toggleSzPass('szLoginPass', this)"><i class="bi bi-eye"></i></button>
+              </div>
+            </div>
+            <div class="d-flex justify-content-between mb-3">
+              <span class="small text-muted-med">Demo rejim (localStorage)</span>
+              <a href="#" class="small text-decoration-none" onclick="showSzToast('Parolni tiklash havolasi yuborildi (Demo).', 'info'); return false;">Parolni unutdingizmi?</a>
+            </div>
+            <button type="submit" class="btn btn-sz-orange w-100 py-2.5 fw-bold">Kirish</button>
+          </form>
+
+          <form id="szRegisterForm" class="d-none" onsubmit="handleSzRegister(event)">
+            <div class="row g-2 mb-2">
+              <div class="col-6">
+                <label class="form-label small fw-semibold">Ism *</label>
+                <input type="text" class="form-control" id="szRegFirst" required placeholder="Ism">
+              </div>
+              <div class="col-6">
+                <label class="form-label small fw-semibold">Familiya *</label>
+                <input type="text" class="form-control" id="szRegLast" required placeholder="Familiya">
+              </div>
+            </div>
+            <div class="mb-2">
+              <label class="form-label small fw-semibold">Telefon raqami *</label>
+              <input type="tel" class="form-control" id="szRegPhone" required placeholder="+998 90 123 45 67">
+            </div>
+            <div class="mb-2">
+              <label class="form-label small fw-semibold">Email *</label>
+              <input type="email" class="form-control" id="szRegEmail" required placeholder="email@example.uz">
+            </div>
+            <div class="mb-2">
+              <label class="form-label small fw-semibold">Parol *</label>
+              <div class="input-group">
+                <input type="password" class="form-control" id="szRegPass" minlength="6" required placeholder="Kamida 6 ta belgi">
+                <button class="btn btn-outline-secondary" type="button" onclick="toggleSzPass('szRegPass', this)"><i class="bi bi-eye"></i></button>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Parolni tasdiqlash *</label>
+              <input type="password" class="form-control" id="szRegPassConf" minlength="6" required placeholder="Parolni qayta kiriting">
+            </div>
+            <button type="submit" class="btn btn-sz-orange w-100 py-2.5 fw-bold">Ro'yxatdan o'tish</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USER PROFILE & ORDER HISTORY MODAL -->
+  <div class="modal fade" id="szProfileModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 rounded-4 shadow-lg" style="background: var(--sz-surface); color: var(--sz-text);">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold"><i class="bi bi-person-badge-fill text-orange me-2"></i>Shaxsiy profil va buyurtmalar tarixi</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4" id="szProfileModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST STACK -->
+  <div class="sz-toast-wrap" id="szToastContainer"></div>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT APPLICATION LOGIC
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       1. SAFE ESCAPE & IMAGE FALLBACK HANDLERS
+       ======================================================================== */
+    function esc(v) {
+      if (v === null || v === undefined) return '';
+      return String(v)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function handleProdImgError(imgEl, label = 'SPORT ZONE') {
+      imgEl.onerror = null;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+        <defs><linearGradient id="szg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b0d11"/><stop offset="100%" stop-color="#ff5500"/></linearGradient></defs>
+        <rect width="800" height="600" fill="url(#szg)"/>
+        <text x="50%" y="47%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="34">${esc(label)}</text>
+        <text x="50%" y="57%" dominant-baseline="middle" text-anchor="middle" fill="#fed7aa" font-family="sans-serif" font-size="20">SPORT ZONE STORE</text>
+      </svg>`;
+      imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    /* ========================================================================
+       2. 12 CATEGORIES DATA
+       ======================================================================== */
+    const CATEGORIES_LIST = [
+      { name: "Erkaklar sport kiyimlari", img: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80" },
+      { name: "Ayollar sport kiyimlari", img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80" },
+      { name: "Bolalar sport kiyimlari", img: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=700&q=80" },
+      { name: "Krossovkalar", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80" },
+      { name: "Futbol butsalari", img: "https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=700&q=80" },
+      { name: "Futbol to'plari", img: "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=700&q=80" },
+      { name: "Basketbol anjomlari", img: "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=700&q=80" },
+      { name: "Sport sumkalari", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80" },
+      { name: "Sport qo'lqoplari", img: "https://images.unsplash.com/photo-1583473848882-f9a5bc7fd2ee?auto=format&fit=crop&w=700&q=80" },
+      { name: "Fitness anjomlari", img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=80" },
+      { name: "Velosiped aksessuarlari", img: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=700&q=80" },
+      { name: "Sport aksessuarlari", img: "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=700&q=80" }
+    ];
+
+    const BRANDS_LIST = [
+      "Nike", "Adidas", "Puma", "New Balance", "Reebok",
+      "Under Armour", "Asics", "Converse", "Jordan", "Skechers"
+    ];
+
+    const COLOR_HEX = {
+      "Qora": "#111827",
+      "Oq": "#f8fafc",
+      "Orange": "#ff5500",
+      "Ko'k": "#0ea5e9",
+      "Qizil": "#ef4444"
+    };
+
+    /* ========================================================================
+       3. PHOTO POOLS FOR DISTINCT PRODUCT IMAGERY
+       ======================================================================== */
+    const PHOTO_POOLS = {
+      sneakersRed: [
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85"
+      ],
+      sneakersWhite: [
+        "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=800&q=85"
+      ],
+      sneakersRun: [
+        "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=800&q=85"
+      ],
+      footballBoots: [
+        "https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=85"
+      ],
+      apparel: [
+        "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=85"
+      ],
+      balls: [
+        "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1614632537423-1e6c2e7e0aab?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=800&q=85"
+      ],
+      fitnessGear: [
+        "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=85"
+      ],
+      bagsGloves: [
+        "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1583473848882-f9a5bc7fd2ee?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=85",
+        "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=85"
+      ]
+    };
+
+    /* ========================================================================
+       4. 32 PRODUCTS ACROSS ALL 10 BRANDS & 12 CATEGORIES
+       ======================================================================== */
+    const PRODUCTS_DATA = [
+      { id: 1, name: "Nike Air Max 270 React", brand: "Nike", category: "Krossovkalar", price: 1120000, oldPrice: 1400000, discount: 20, rating: 4.9, sizes: ["40", "41", "42", "43", "44"], colors: ["Qora", "Orange", "Oq"], isNew: true, bestseller: true, inStock: true, material: "Mesh to'r + Air amortizatsiya", desc: "Kundalik yurish va yugurish uchun yuqori qulaylikdagi Nike Air Max krossovkasi.", images: PHOTO_POOLS.sneakersRed },
+      { id: 2, name: "Nike Air Force 1 '07 Classic", brand: "Nike", category: "Krossovkalar", price: 960000, oldPrice: 1200000, discount: 20, rating: 4.9, sizes: ["40", "41", "42", "43"], colors: ["Oq", "Qora"], isNew: true, bestseller: true, inStock: true, material: "Tabiiy charmdan ishlangan ustki qism", desc: "Afsonaviy Nike Air Force 1 modeli — har qanday sport va ko'cha obraziga mos.", images: PHOTO_POOLS.sneakersWhite },
+      { id: 3, name: "Nike Dunk Low Retro", brand: "Nike", category: "Krossovkalar", price: 1050000, oldPrice: 1300000, discount: 19, rating: 4.8, sizes: ["40", "41", "42", "43", "44"], colors: ["Ko'k", "Oq", "Qizil"], isNew: true, bestseller: false, inStock: true, material: "Charmli va tekstil qoplama", desc: "Basketbol ildizlariga ega zamonaviy Nike Dunk Low krossovkasi.", images: PHOTO_POOLS.sneakersRun },
+      { id: 4, name: "Adidas Ultraboost Light", brand: "Adidas", category: "Krossovkalar", price: 1260000, oldPrice: 1800000, discount: 30, rating: 4.9, sizes: ["40", "41", "42", "43", "44"], colors: ["Qora", "Oq"], isNew: true, bestseller: true, inStock: true, material: "Primeknit+ va Light BOOST taglik", desc: "Uzoq masofaga yugurish uchun yengil va energiya qaytaruvchi Adidas Ultraboost.", images: PHOTO_POOLS.sneakersRun },
+      { id: 5, name: "Adidas Samba OG Originals", brand: "Adidas", category: "Krossovkalar", price: 890000, oldPrice: 1050000, discount: 15, rating: 4.8, sizes: ["40", "41", "42", "43"], colors: ["Oq", "Qora"], isNew: true, bestseller: true, inStock: true, material: "Charm va zamsh detallar", desc: "Klassik Adidas Samba OG — sport uslubidagi eng ommabop krossovkalardan biri.", images: PHOTO_POOLS.sneakersWhite },
+      { id: 6, name: "Adidas Predator Accuracy Futbol Butsalari", brand: "Adidas", category: "Futbol butsalari", price: 980000, oldPrice: 1400000, discount: 30, rating: 4.9, sizes: ["40", "41", "42", "43", "44"], colors: ["Qizil", "Qora", "Orange"], isNew: true, bestseller: true, inStock: true, material: "HybridTouch sintetik ustki qism", desc: "To'pni aniq nazorat qilish va kuchli zarba berish uchun yaratilgan futbol butsalari.", images: PHOTO_POOLS.footballBoots },
+      { id: 7, name: "Puma Future Ultimate Futbol Butsalari", brand: "Puma", category: "Futbol butsalari", price: 780000, oldPrice: 1300000, discount: 40, rating: 4.7, sizes: ["40", "41", "42", "43"], colors: ["Orange", "Qora"], isNew: false, bestseller: true, inStock: true, material: "FUZIONFIT360 elastik to'r", desc: "Tezkor manyovr va erkin harakat uchun Puma Future futbol butsalari.", images: PHOTO_POOLS.footballBoots },
+      { id: 8, name: "New Balance 574 Core", brand: "New Balance", category: "Krossovkalar", price: 855000, oldPrice: 950000, discount: 10, rating: 4.8, sizes: ["40", "41", "42", "43", "44"], colors: ["Ko'k", "Qora"], isNew: false, bestseller: true, inStock: true, material: "ENCAP oraliq taglik + zamsh", desc: "Kunlik qulaylik va klassik dizayn uyg'unligi — New Balance 574.", images: PHOTO_POOLS.sneakersRun },
+      { id: 9, name: "Jordan Luka 2 Basketbol Oyoq Kiyimi", brand: "Jordan", category: "Basketbol anjomlari", price: 1350000, oldPrice: 1500000, discount: 10, rating: 4.9, sizes: ["41", "42", "43", "44"], colors: ["Qora", "Ko'k", "Oq"], isNew: true, bestseller: true, inStock: true, material: "Formula 23 ko'pik + yon tayanch", desc: "Zalda va ko'cha maydonchasida barqarorlik uchun Jordan basketbol oyoq kiyimi.", images: PHOTO_POOLS.sneakersRed },
+      { id: 10, name: "Under Armour Charged Assert 10", brand: "Under Armour", category: "Krossovkalar", price: 720000, oldPrice: 900000, discount: 20, rating: 4.7, sizes: ["40", "41", "42", "43"], colors: ["Qora", "Ko'k"], isNew: false, bestseller: false, inStock: true, material: "Charged Cushioning + nafas oluvchi to'r", desc: "Fitness va yugurish mashg'ulotlari uchun mustahkam krossovka.", images: PHOTO_POOLS.sneakersRun },
+      { id: 11, name: "Asics Gel-Nimbus 26 Running", brand: "Asics", category: "Krossovkalar", price: 1190000, oldPrice: 1400000, discount: 15, rating: 4.9, sizes: ["40", "41", "42", "43", "44"], colors: ["Ko'k", "Oq"], isNew: true, bestseller: false, inStock: true, material: "PureGEL + FF BLAST PLUS ECO", desc: "Yumshoq amortizatsiya va uzoq masofali yugurish uchun Asics modeli.", images: PHOTO_POOLS.sneakersRun },
+      { id: 12, name: "Converse Chuck 70 High Top", brand: "Converse", category: "Krossovkalar", price: 630000, oldPrice: 900000, discount: 30, rating: 4.7, sizes: ["40", "41", "42", "43"], colors: ["Qora", "Oq"], isNew: false, bestseller: true, inStock: true, material: "Og'ir paxta kanvas mato", desc: "Vintaj sport uslubidagi Converse Chuck 70 kedasi.", images: PHOTO_POOLS.sneakersWhite },
+      { id: 13, name: "Skechers Go Walk Max Cushioning", brand: "Skechers", category: "Krossovkalar", price: 680000, oldPrice: 800000, discount: 15, rating: 4.6, sizes: ["40", "41", "42", "43"], colors: ["Qora", "Oq"], isNew: false, bestseller: false, inStock: true, material: "Air-Cooled Goga Mat ichki qism", desc: "Kun bo'yi piyoda yurish uchun yengil va qulay Skechers modeli.", images: PHOTO_POOLS.sneakersWhite },
+      { id: 14, name: "Reebok Nano X4 Training Shoes", brand: "Reebok", category: "Fitness anjomlari", price: 945000, oldPrice: 1050000, discount: 10, rating: 4.8, sizes: ["41", "42", "43", "44"], colors: ["Qora", "Orange"], isNew: true, bestseller: false, inStock: true, material: "Flexweave to'qima + Lift & Run chassis", desc: "Krossfit va zal mashg'ulotlari uchun universal Reebok poyabzali.", images: PHOTO_POOLS.sneakersRed },
+      { id: 15, name: "Nike Dri-FIT Sport Futbolkasi", brand: "Nike", category: "Erkaklar sport kiyimlari", price: 255000, oldPrice: 300000, discount: 15, rating: 4.8, sizes: ["S", "M", "L", "XL"], colors: ["Qora", "Ko'k", "Oq"], isNew: true, bestseller: true, inStock: true, material: "100% poliester Dri-FIT texnologiyasi", desc: "Terni tez bug'lantiruvchi yengil sport futbolkasi.", images: PHOTO_POOLS.apparel },
+      { id: 16, name: "Adidas Tiro 24 Sport Shimlari", brand: "Adidas", category: "Erkaklar sport kiyimlari", price: 320000, oldPrice: 400000, discount: 20, rating: 4.8, sizes: ["S", "M", "L", "XL"], colors: ["Qora", "Ko'k"], isNew: true, bestseller: true, inStock: true, material: "AEROREADY nafas oluvchi trikotaj", desc: "Mashg'ulot va kundalik kiyish uchun qulay sport shimlari.", images: PHOTO_POOLS.apparel },
+      { id: 17, name: "Puma IndividualRISE Sport Kostyumi", brand: "Puma", category: "Erkaklar sport kiyimlari", price: 540000, oldPrice: 900000, discount: 40, rating: 4.7, sizes: ["M", "L", "XL"], colors: ["Qora", "Qizil"], isNew: false, bestseller: true, inStock: true, material: "Interlok poliester mato", desc: "Kuzgi va bahorgi mashg'ulotlar uchun zamonaviy sport kostyumi.", images: PHOTO_POOLS.apparel },
+      { id: 18, name: "Under Armour Motion Ayollar Leggins va Top", brand: "Under Armour", category: "Ayollar sport kiyimlari", price: 420000, oldPrice: 600000, discount: 30, rating: 4.9, sizes: ["S", "M", "L"], colors: ["Qora", "Ko'k"], isNew: true, bestseller: true, inStock: true, material: "4-Way Stretch elastik mato", desc: "Yoga, pilates va fitness uchun harakatni cheklamaydigan komplekt.", images: PHOTO_POOLS.apparel },
+      { id: 19, name: "Nike Academy Bolalar Sport Kostyumi", brand: "Nike", category: "Bolalar sport kiyimlari", price: 360000, oldPrice: 450000, discount: 20, rating: 4.8, sizes: ["S", "M", "L"], colors: ["Ko'k", "Qora"], isNew: true, bestseller: false, inStock: true, material: "Yumshoq poliester trikotaj", desc: "Faol bolalar uchun qulay va chidamli sport kostyumi.", images: PHOTO_POOLS.apparel },
+      { id: 20, name: "Adidas Futbol Formasi (Jersi + Shortik)", brand: "Adidas", category: "Futbol butsalari", price: 315000, oldPrice: 350000, discount: 10, rating: 4.8, sizes: ["S", "M", "L", "XL"], colors: ["Qizil", "Oq", "Ko'k"], isNew: true, bestseller: true, inStock: true, material: "Mikrofiber sport matosi", desc: "Futbol jamoalari va maydon o'yinlari uchun yengil forma to'plami.", images: PHOTO_POOLS.apparel },
+      { id: 21, name: "Adidas UCL Pro Futbol To'pi", brand: "Adidas", category: "Futbol to'plari", price: 290000, oldPrice: 400000, discount: 27, rating: 4.9, sizes: ["L"], colors: ["Oq", "Ko'k", "Orange"], isNew: true, bestseller: true, inStock: true, material: "Termik biriktirilgan poliuretan", desc: "Aniq trayektoriya va chidamlilikka ega futbol to'pi (5-o'lcham).", images: PHOTO_POOLS.balls },
+      { id: 22, name: "Nike Everyday Playground Basketbol To'pi", brand: "Nike", category: "Basketbol anjomlari", price: 240000, oldPrice: 300000, discount: 20, rating: 4.8, sizes: ["L"], colors: ["Orange", "Qora"], isNew: false, bestseller: true, inStock: true, material: "Mustahkam rezina qoplama", desc: "Ko'cha va zal basketboli uchun 7-o'lchamli to'p.", images: PHOTO_POOLS.balls },
+      { id: 23, name: "Nike Brasilia Sport Sumkasi (41L)", brand: "Nike", category: "Sport sumkalari", price: 340000, oldPrice: 400000, discount: 15, rating: 4.8, sizes: ["L", "XL"], colors: ["Qora", "Orange"], isNew: true, bestseller: true, inStock: true, material: "Suvga chidamli poliester 600D", desc: "Krossovka va kiyimlar uchun alohida bo'limli keng sport sumkasi.", images: PHOTO_POOLS.bagsGloves },
+      { id: 24, name: "Under Armour Fitness Gantellari Jufti (2x5kg)", brand: "Under Armour", category: "Fitness anjomlari", price: 450000, oldPrice: 500000, discount: 10, rating: 4.7, sizes: ["M", "L"], colors: ["Qora"], isNew: false, bestseller: false, inStock: true, material: "Vinil qoplamali cho'yan", desc: "Uy va zalda kuch mashqlari uchun qulay gantellar jufti.", images: PHOTO_POOLS.fitnessGear },
+      { id: 25, name: "Reebok Premium Yoga Mati (8mm)", brand: "Reebok", category: "Fitness anjomlari", price: 210000, oldPrice: 300000, discount: 30, rating: 4.8, sizes: ["L"], colors: ["Ko'k", "Qora"], isNew: true, bestseller: false, inStock: true, material: "Sirpanmaydigan TPE ko'pik", desc: "Yoga, stretching va mashqlar uchun yumshoq va qalin mat.", images: PHOTO_POOLS.fitnessGear },
+      { id: 26, name: "Puma Gym Sport Qo'lqoplari", brand: "Puma", category: "Sport qo'lqoplari", price: 160000, oldPrice: 200000, discount: 20, rating: 4.6, sizes: ["S", "M", "L", "XL"], colors: ["Qora"], isNew: false, bestseller: false, inStock: true, material: "Nafas oluvchi elastik mato + charmli kaft", desc: "Trenajyor mashqlarida kaftlarni himoyalovchi qo'lqoplar.", images: PHOTO_POOLS.bagsGloves },
+      { id: 27, name: "Adidas Tennis Raketkasi Pro Tour", brand: "Adidas", category: "Sport aksessuarlari", price: 520000, oldPrice: 650000, discount: 20, rating: 4.7, sizes: ["L"], colors: ["Ko'k", "Qora"], isNew: false, bestseller: false, inStock: true, material: "Yengil kompozit qotishma", desc: "Kort va havaskor o'yinlar uchun muvozanatli tennis raketkasi.", images: PHOTO_POOLS.fitnessGear },
+      { id: 28, name: "Asics Velosiped Qo'lqop va Ko'zoynak Seti", brand: "Asics", category: "Velosiped aksessuarlari", price: 270000, oldPrice: 300000, discount: 10, rating: 4.7, sizes: ["M", "L"], colors: ["Qora", "Orange"], isNew: true, bestseller: false, inStock: true, material: "Polikarbonat linza + gel yostiqchali qo'lqop", desc: "Velosiped sayohatlari uchun qulaylik va himoya to'plami.", images: PHOTO_POOLS.bagsGloves },
+      { id: 29, name: "Nike Sport Suv Idishi (750ml) + Bog'ichlar", brand: "Nike", category: "Sport aksessuarlari", price: 110000, oldPrice: 220000, discount: 50, rating: 4.8, sizes: ["L"], colors: ["Orange", "Qora", "Ko'k"], isNew: false, bestseller: true, inStock: true, material: "BPA-free Tritan plastik", desc: "Mashg'ulot paytida suv balansini saqlash uchun qulay shaker/idish.", images: PHOTO_POOLS.bagsGloves },
+      { id: 30, name: "Jordan Jumpman Sport Ryukzagi", brand: "Jordan", category: "Sport sumkalari", price: 495000, oldPrice: 550000, discount: 10, rating: 4.9, sizes: ["L"], colors: ["Qora", "Qizil"], isNew: true, bestseller: true, inStock: true, material: "Mustahkam poliester", desc: "Noutbuk va sport kiyimlari uchun maxsus bo'limli ryukzak.", images: PHOTO_POOLS.bagsGloves },
+      { id: 31, name: "New Balance Athleisure Ayollar Futbolkasi", brand: "New Balance", category: "Ayollar sport kiyimlari", price: 225000, oldPrice: 300000, discount: 25, rating: 4.8, sizes: ["S", "M", "L"], colors: ["Oq", "Qora"], isNew: true, bestseller: false, inStock: true, material: "Paxta + elastan aralashmasi", desc: "Yumshoq va kundalik faol hayotga mos ayollar sport futbolkasi.", images: PHOTO_POOLS.apparel },
+      { id: 32, name: "Skechers Fitness Rezina Espander To'plami", brand: "Skechers", category: "Fitness anjomlari", price: 140000, oldPrice: 280000, discount: 50, rating: 4.7, sizes: ["M", "L"], colors: ["Qora", "Orange"], isNew: false, bestseller: true, inStock: true, material: "Tabiiy lateks", desc: "Uyda va zalda mushaklarni chiniqtirish uchun 5 darajali espanderlar.", images: PHOTO_POOLS.fitnessGear }
+    ];
+
+    /* ========================================================================
+       5. MULTI-LANGUAGE DICTIONARY (UZ / RU / ENG)
+       ======================================================================== */
+    const SZ_I18N = {
+      uz: {
+        nav_home: "Bosh sahifa",
+        nav_all: "Barcha mahsulotlar",
+        nav_sneakers: "Krossovkalar",
+        nav_wear: "Sport kiyimlari",
+        nav_football: "Futbol anjomlari",
+        nav_gear: "Sport jihozlari",
+        nav_discounts: "Chegirmalar",
+        nav_about: "Biz haqimizda",
+        nav_contact: "Aloqa",
+        nav_cart: "Savatcha",
+        nav_login: "Kirish",
+        hero_badge: "2026 PRO SPORT KOLLEKSIYASI",
+        hero_title: "SPORT BILAN YASHA. G'ALABA SARI INTIL!",
+        hero_subtitle: "Eng mashhur sport brendlari, zamonaviy sport kiyimlari va sifatli anjomlar — barchasi SPORT ZONE'da!",
+        btn_shop_now: "Xarid qilish",
+        btn_see_discounts: "Chegirmalarni ko'rish",
+        btn_new_col: "Yangi kolleksiya",
+        sec_categories: "Sport kategoriyalari",
+        btn_all_products: "Barcha mahsulotlar",
+        deal_badge: "HAFTA TAKLIFI (DEMO AKSIYA)",
+        deal_title: "Chegirmadagi sport tovarlari — 50% gacha!",
+        deal_sub: "Aksiya tugashiga oz vaqt qoldi. Eslatma: saytdagi chegirma va narxlar namuna (demo) ko'rsatkichlaridir.",
+        btn_view_discounted: "Chegirmali mahsulotlarni ko'rish",
+        sec_new_collections: "Yangi kolleksiyalar",
+        sec_bestsellers: "Eng ko'p sotilgan mahsulotlar",
+        sec_catalog: "Barcha sport mahsulotlari",
+        lbl_sort: "Saralash:",
+        lbl_search: "Qidiruv (nomi, brendi, kategoriya)",
+        lbl_brand: "Brend",
+        lbl_category: "Kategoriya",
+        lbl_size: "O'lcham",
+        lbl_color: "Rang",
+        lbl_min_price: "Min narx",
+        lbl_max_price: "Max narx",
+        lbl_rating: "Reyting",
+        lbl_discount_only: "Faqat chegirmadagilar",
+        lbl_in_stock: "Sotuvda mavjud",
+        btn_reset_filters: "Filtrlarni tozalash",
+        sec_shipping: "Yetkazib berish va buyurtmani kuzatish",
+        sec_faq: "Ko'p beriladigan savollar (FAQ)",
+        cart_title: "Savatcha",
+        add_to_cart: "Savatchaga",
+        details_btn: "Batafsil",
+        currency: "so'm"
+      },
+      ru: {
+        nav_home: "Главная",
+        nav_all: "Все товары",
+        nav_sneakers: "Кроссовки",
+        nav_wear: "Спортивная одежда",
+        nav_football: "Футбол",
+        nav_gear: "Инвентарь",
+        nav_discounts: "Скидки",
+        nav_about: "О нас",
+        nav_contact: "Контакты",
+        nav_cart: "Корзина",
+        nav_login: "Войти",
+        hero_badge: "НОВАЯ КОЛЛЕКЦИЯ PRO SPORT",
+        hero_title: "ЖИВИ СПОРТОМ. СТРЕМИСЬ К ПОБЕДЕ!",
+        hero_subtitle: "Известные спортивные бренды, стильная экипировка и качественный инвентарь — всё в SPORT ZONE!",
+        btn_shop_now: "Купить сейчас",
+        btn_see_discounts: "Смотреть скидки",
+        btn_new_col: "Новая коллекция",
+        sec_categories: "Категории товаров",
+        btn_all_products: "Все товары",
+        deal_badge: "ПРЕДЛОЖЕНИЕ НЕДЕЛИ (ДЕМО)",
+        deal_title: "Скидки на спорттовары — до 50%!",
+        deal_sub: "До конца акции осталось немного времени. Примечание: цены и скидки на сайте являются демонстрационными.",
+        btn_view_discounted: "Показать товары со скидкой",
+        sec_new_collections: "Новые коллекции",
+        sec_bestsellers: "Хиты продаж",
+        sec_catalog: "Каталог спортивных товаров",
+        lbl_sort: "Сортировка:",
+        lbl_search: "Поиск (название, бренд, категория)",
+        lbl_brand: "Бренд",
+        lbl_category: "Категория",
+        lbl_size: "Размер",
+        lbl_color: "Цвет",
+        lbl_min_price: "Мин. цена",
+        lbl_max_price: "Макс. цена",
+        lbl_rating: "Рейтинг",
+        lbl_discount_only: "Только со скидкой",
+        lbl_in_stock: "В наличии",
+        btn_reset_filters: "Сбросить фильтры",
+        sec_shipping: "Доставка и отслеживание заказа",
+        sec_faq: "Часто задаваемые вопросы (FAQ)",
+        cart_title: "Корзина",
+        add_to_cart: "В корзину",
+        details_btn: "Подробнее",
+        currency: "сум"
+      },
+      eng: {
+        nav_home: "Home",
+        nav_all: "All Products",
+        nav_sneakers: "Sneakers",
+        nav_wear: "Sportswear",
+        nav_football: "Football Gear",
+        nav_gear: "Equipment",
+        nav_discounts: "Discounts",
+        nav_about: "About Us",
+        nav_contact: "Contact",
+        nav_cart: "Cart",
+        nav_login: "Sign In",
+        hero_badge: "2026 PRO SPORT COLLECTION",
+        hero_title: "LIVE BY SPORT. AIM FOR VICTORY!",
+        hero_subtitle: "Top athletic brands, performance sportswear, and quality gear — all at SPORT ZONE!",
+        btn_shop_now: "Shop Now",
+        btn_see_discounts: "View Discounts",
+        btn_new_col: "New Collection",
+        sec_categories: "Sport Categories",
+        btn_all_products: "All Products",
+        deal_badge: "DEAL OF THE WEEK (DEMO)",
+        deal_title: "Sports Gear Discounts — Up to 50%!",
+        deal_sub: "Limited time left on demo deals. Note: prices and discounts are sample demo figures.",
+        btn_view_discounted: "View Discounted Items",
+        sec_new_collections: "New Collections",
+        sec_bestsellers: "Bestselling Products",
+        sec_catalog: "All Sports Products",
+        lbl_sort: "Sort by:",
+        lbl_search: "Search (name, brand, category)",
+        lbl_brand: "Brand",
+        lbl_category: "Category",
+        lbl_size: "Size",
+        lbl_color: "Color",
+        lbl_min_price: "Min Price",
+        lbl_max_price: "Max Price",
+        lbl_rating: "Rating",
+        lbl_discount_only: "Discounted only",
+        lbl_in_stock: "In stock",
+        btn_reset_filters: "Reset Filters",
+        sec_shipping: "Shipping & Order Tracking",
+        sec_faq: "Frequently Asked Questions (FAQ)",
+        cart_title: "Shopping Cart",
+        add_to_cart: "Add to Cart",
+        details_btn: "Details",
+        currency: "UZS"
+      }
+    };
+
+    /* ========================================================================
+       6. APP STATE & PERSISTENCE
+       ======================================================================== */
+    let currentLang = localStorage.getItem('sz_lang') || 'uz';
+    let currentTheme = localStorage.getItem('sz_theme') || 'dark';
+    let cartItems = JSON.parse(localStorage.getItem('sz_cart')) || [];
+    let favoriteProdIds = JSON.parse(localStorage.getItem('sz_favorites')) || [1, 4, 6];
+    let szUser = JSON.parse(localStorage.getItem('sz_user')) || null;
+    let szOrders = JSON.parse(localStorage.getItem('sz_orders')) || [];
+    let selectedCardColors = {};
+    let bestsellerOffset = 0;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applySzTheme(currentTheme);
+      populateFilterSelects();
+      renderCategories();
+      renderNewCollections();
+      renderBestsellers();
+      applyProductFilters();
+      renderCartUI();
+      updateBadges();
+      updateSzAuthBtn();
+      renderSzTestimonials();
+      renderSzFAQ();
+      setLang(currentLang);
+      startCountdownTimer();
+
+      window.addEventListener('scroll', () => {
+        document.getElementById('szNavbar').classList.toggle('scrolled', window.scrollY > 25);
+      });
+    });
+
+    /* ========================================================================
+       7. THEME & LANGUAGE SWITCHERS
+       ======================================================================== */
+    function toggleTheme() {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('sz_theme', currentTheme);
+      applySzTheme(currentTheme);
+    }
+
+    function applySzTheme(theme) {
+      document.documentElement.setAttribute('data-bs-theme', theme);
+      const cls = theme === 'dark' ? 'bi-sun-fill text-warning' : 'bi-moon-stars-fill';
+      const d = document.getElementById('themeIconDesk');
+      const m = document.getElementById('themeIconMob');
+      if (d) d.className = `bi ${cls}`;
+      if (m) m.className = `bi ${cls}`;
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('sz_lang', lang);
+      document.getElementById('langLabel').textContent = lang.toUpperCase();
+
+      const dict = SZ_I18N[lang] || SZ_I18N.uz;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      renderNewCollections();
+      renderBestsellers();
+      applyProductFilters();
+      renderCartUI();
+      updateSzAuthBtn();
+    }
+
+    function t(k) {
+      return (SZ_I18N[currentLang] && SZ_I18N[currentLang][k]) || SZ_I18N.uz[k] || k;
+    }
+
+    function formatPriceUZS(n) {
+      return Number(n).toLocaleString('ru-RU') + ' ' + t('currency');
+    }
+
+    /* ========================================================================
+       8. CATEGORIES, COLLECTIONS & PRODUCT CARDS
+       ======================================================================== */
+    function populateFilterSelects() {
+      const brandSel = document.getElementById('filterBrand');
+      brandSel.innerHTML = `<option value="">Barchasi</option>` +
+        BRANDS_LIST.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join('');
+
+      const catSel = document.getElementById('filterCategory');
+      catSel.innerHTML = `<option value="">Barchasi</option>` +
+        CATEGORIES_LIST.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
+    }
+
+    function renderCategories() {
+      document.getElementById('categoriesGrid').innerHTML = CATEGORIES_LIST.map(cat => {
+        const count = PRODUCTS_DATA.filter(p => p.category === cat.name).length;
+        return `
+          <div class="col-6 col-sm-4 col-md-3 col-xl-2">
+            <div class="sz-category-card" onclick="quickFilterCategory('${esc(cat.name)}'); document.getElementById('productsSection').scrollIntoView({behavior:'smooth'});">
+              <img src="${cat.img}" alt="${esc(cat.name)}" loading="lazy" onerror="handleProdImgError(this, '${esc(cat.name)}')">
+              <div class="p-2.5">
+                <div class="fw-bold small text-truncate" title="${esc(cat.name)}">${esc(cat.name)}</div>
+                <div class="text-muted-sz" style="font-size:0.74rem;">${count} ta mahsulot</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function createProductCardHTML(prod, colClass = 'col-12 col-sm-6 col-lg-4 col-xl-3') {
+      const isFav = favoriteProdIds.includes(prod.id);
+      const activeColor = selectedCardColors[prod.id] || (prod.colors && prod.colors[0]) || 'Qora';
+      const defaultSize = (prod.sizes && prod.sizes[0]) || 'L';
+
+      return `
+        <div class="${colClass}">
+          <article class="sz-product-card">
+            <div class="sz-prod-img-box" onclick="openProductDetails(${prod.id})">
+              <img src="${prod.images[0]}" alt="${esc(prod.name)}" loading="lazy" onerror="handleProdImgError(this, '${esc(prod.name)}')">
+
+              <div class="sz-badges-stack">
+                ${prod.discount > 0 ? `<span class="badge-discount">-${prod.discount}%</span>` : ''}
+                ${prod.isNew ? `<span class="badge-sz-new">NEW</span>` : ''}
+                ${prod.bestseller ? `<span class="badge-bestseller"><i class="bi bi-star-fill me-1"></i>Bestseller</span>` : ''}
+              </div>
+
+              <button type="button" class="sz-fav-btn ${isFav ? 'active' : ''}" onclick="event.stopPropagation(); toggleProdFavorite(${prod.id})" title="Sevimlilar">
+                <i class="bi ${isFav ? 'bi-heart-fill' : 'bi-heart'}"></i>
+              </button>
+            </div>
+
+            <div class="p-3 d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between align-items-center small mb-1">
+                <span class="text-info fw-bold">${esc(prod.brand)}</span>
+                <span class="fw-bold text-warning"><i class="bi bi-star-fill me-1"></i>${prod.rating.toFixed(1)}</span>
+              </div>
+
+              <h6 class="fw-bold mb-2 text-truncate" title="${esc(prod.name)}">${esc(prod.name)}</h6>
+
+              <!-- Sizes & Color Swatches -->
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <div class="small text-muted-sz">O'lcham: <strong class="text-body">${prod.sizes.slice(0, 4).join(', ')}</strong></div>
+                <div class="d-flex align-items-center gap-1">
+                  ${prod.colors.map(col => `
+                    <span class="color-swatch-dot ${col === activeColor ? 'selected' : ''}"
+                          style="background:${COLOR_HEX[col] || '#ff5500'};"
+                          title="${esc(col)}"
+                          onclick="selectCardColor(${prod.id}, '${esc(col)}', this)"></span>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Price & Old Price -->
+              <div class="d-flex align-items-baseline gap-2 mb-3 mt-auto">
+                <span class="sz-price-current">${formatPriceUZS(prod.price)}</span>
+                ${prod.oldPrice ? `<span class="sz-price-old">${formatPriceUZS(prod.oldPrice)}</span>` : ''}
+              </div>
+
+              <div class="d-flex gap-2">
+                <button class="btn btn-sz-orange btn-sm py-2 px-2.5 w-60 flex-grow-1" onclick="addToCart(${prod.id}, '${esc(defaultSize)}', '${esc(activeColor)}', 1)">
+                  <i class="bi bi-bag-plus me-1"></i>${t('add_to_cart')}
+                </button>
+                <button class="btn btn-outline-secondary btn-sm rounded-3 px-2.5 fw-semibold" onclick="openProductDetails(${prod.id})">
+                  ${t('details_btn')}
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      `;
+    }
+
+    function selectCardColor(prodId, colorName, dotEl) {
+      selectedCardColors[prodId] = colorName;
+      const parent = dotEl.parentElement;
+      parent.querySelectorAll('.color-swatch-dot').forEach(d => d.classList.remove('selected'));
+      dotEl.classList.add('selected');
+    }
+
+    function renderNewCollections() {
+      const grid = document.getElementById('newCollectionsGrid');
+      const newProds = PRODUCTS_DATA.filter(p => p.isNew).slice(0, 4);
+      grid.innerHTML = newProds.map(p => createProductCardHTML(p)).join('');
+    }
+
+    function renderBestsellers() {
+      const grid = document.getElementById('bestsellersGrid');
+      const bests = PRODUCTS_DATA.filter(p => p.bestseller);
+      const rotated = [];
+      for (let i = 0; i < 4; i++) {
+        rotated.push(bests[(bestsellerOffset + i) % bests.length]);
+      }
+      grid.innerHTML = rotated.map(p => createProductCardHTML(p)).join('');
+    }
+
+    function scrollBestsellers(dir) {
+      const bests = PRODUCTS_DATA.filter(p => p.bestseller);
+      bestsellerOffset = (bestsellerOffset + dir + bests.length) % bests.length;
+      renderBestsellers();
+    }
+
+    /* ========================================================================
+       9. SEARCH, FILTERING & SORTING ENGINE
+       ======================================================================== */
+    function focusProductSearch() {
+      document.getElementById('productsSection').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('filterSearchText').focus(), 350);
+    }
+
+    function quickFilterCategory(catName) {
+      document.getElementById('filterCategory').value = catName;
+      applyProductFilters();
+    }
+
+    function quickFilterBrand(brandName) {
+      document.getElementById('filterBrand').value = brandName;
+      document.getElementById('productsSection').scrollIntoView({ behavior: 'smooth' });
+      applyProductFilters();
+    }
+
+    function filterDiscountsOnly() {
+      document.getElementById('filterDiscountOnly').checked = true;
+      document.getElementById('productsSection').scrollIntoView({ behavior: 'smooth' });
+      applyProductFilters();
+    }
+
+    function resetProductFilters() {
+      document.getElementById('filterSearchText').value = '';
+      document.getElementById('filterBrand').value = '';
+      document.getElementById('filterCategory').value = '';
+      document.getElementById('filterSize').value = '';
+      document.getElementById('filterColor').value = '';
+      document.getElementById('filterMinPrice').value = '';
+      document.getElementById('filterMaxPrice').value = '';
+      document.getElementById('filterRating').value = '0';
+      document.getElementById('filterDiscountOnly').checked = false;
+      document.getElementById('filterInStockOnly').checked = false;
+      document.getElementById('prodSortSelect').value = 'newest';
+      applyProductFilters();
+    }
+
+    function applyProductFilters() {
+      const q = (document.getElementById('filterSearchText')?.value || '').trim().toLowerCase();
+      const brand = document.getElementById('filterBrand')?.value || '';
+      const cat = document.getElementById('filterCategory')?.value || '';
+      const size = document.getElementById('filterSize')?.value || '';
+      const color = document.getElementById('filterColor')?.value || '';
+      const minP = Number(document.getElementById('filterMinPrice')?.value) || 0;
+      const maxP = Number(document.getElementById('filterMaxPrice')?.value) || Infinity;
+      const minR = Number(document.getElementById('filterRating')?.value) || 0;
+      const discOnly = document.getElementById('filterDiscountOnly')?.checked || false;
+      const stockOnly = document.getElementById('filterInStockOnly')?.checked || false;
+      const sort = document.getElementById('prodSortSelect')?.value || 'newest';
+
+      let list = PRODUCTS_DATA.filter(p => {
+        if (q && !(`${p.name} ${p.brand} ${p.category} ${p.desc}`.toLowerCase().includes(q))) return false;
+        if (brand && p.brand !== brand) return false;
+        if (cat && p.category !== cat) return false;
+        if (size && !p.sizes.includes(size)) return false;
+        if (color && !p.colors.includes(color)) return false;
+        if (p.price < minP || p.price > maxP) return false;
+        if (p.rating < minR) return false;
+        if (discOnly && !(p.discount > 0)) return false;
+        if (stockOnly && !p.inStock) return false;
+        return true;
+      });
+
+      if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (sort === 'bestseller') list.sort((a, b) => Number(b.bestseller) - Number(a.bestseller));
+      else if (sort === 'rating-desc') list.sort((a, b) => b.rating - a.rating);
+      else list.sort((a, b) => Number(b.isNew) - Number(a.isNew) || a.id - b.id);
+
+      document.getElementById('prodTotalBadge').textContent = list.length;
+      const grid = document.getElementById('productsCatalogGrid');
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-12 text-center py-5 sz-panel"><i class="bi bi-search fs-1 text-muted-sz"></i><h5 class="fw-bold mt-2">Mos mahsulot topilmadi</h5><button class="btn btn-sz-orange mt-2 px-4" onclick="resetProductFilters()">Filtrlarni tozalash</button></div>`;
+      } else {
+        grid.innerHTML = list.map(p => createProductCardHTML(p)).join('');
+      }
+    }
+
+    /* ========================================================================
+       10. PRODUCT DETAILS MODAL (GALLERY, SIZE, COLOR, QTY, BUY NOW)
+       ======================================================================== */
+    function openProductDetails(prodId) {
+      const prod = PRODUCTS_DATA.find(p => p.id === prodId);
+      if (!prod) return;
+
+      let chosenSize = prod.sizes[0] || 'L';
+      let chosenColor = prod.colors[0] || 'Qora';
+      let chosenQty = 1;
+
+      document.getElementById('prodDetailModalTitle').textContent = `${prod.brand} — ${prod.name}`;
+      document.getElementById('prodDetailModalBody').innerHTML = `
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <img id="pdMainImg" src="${prod.images[0]}" alt="${esc(prod.name)}" class="w-100 rounded-4 mb-3 shadow-sm" style="aspect-ratio:4/3;object-fit:cover;" onerror="handleProdImgError(this, '${esc(prod.name)}')">
+            <div class="d-flex flex-wrap gap-2">
+              ${prod.images.map((src, idx) => `
+                <img src="${src}" class="detail-angle-thumb ${idx === 0 ? 'active' : ''}"
+                     onclick="document.getElementById('pdMainImg').src='${src}'; document.querySelectorAll('.detail-angle-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active');">
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="badge bg-info text-white">${esc(prod.brand)}</span>
+              <span class="badge bg-secondary bg-opacity-25 text-body">${esc(prod.category)}</span>
+              ${prod.discount > 0 ? `<span class="badge-discount">-${prod.discount}% (Demo)</span>` : ''}
+            </div>
+
+            <h3 class="fw-extrabold mb-2">${esc(prod.name)}</h3>
+            <div class="mb-3 text-warning small fw-bold">
+              <i class="bi bi-star-fill me-1"></i>${prod.rating.toFixed(1)} • <span class="text-success">${prod.inStock ? 'Sotuvda mavjud' : 'Tugagan'}</span>
+            </div>
+
+            <div class="d-flex align-items-baseline gap-3 mb-3">
+              <span class="fs-3 fw-extrabold text-orange">${formatPriceUZS(prod.price)}</span>
+              ${prod.oldPrice ? `<span class="sz-price-old fs-6">${formatPriceUZS(prod.oldPrice)}</span>` : ''}
+            </div>
+
+            <p class="small text-muted-med mb-3">${esc(prod.desc)}</p>
+            <div class="small mb-3"><strong>Material:</strong> ${esc(prod.material)}</div>
+
+            <!-- Size Selector -->
+            <div class="mb-3">
+              <div class="small fw-bold mb-1">O'lchamni tanlang:</div>
+              <div class="d-flex flex-wrap gap-2" id="pdSizeButtons">
+                ${prod.sizes.map((sz, i) => `
+                  <button type="button" class="btn btn-sm ${i === 0 ? 'btn-sz-orange' : 'btn-outline-secondary'} rounded-3 px-3 fw-bold"
+                          onclick="document.querySelectorAll('#pdSizeButtons button').forEach(b=>{b.className='btn btn-sm btn-outline-secondary rounded-3 px-3 fw-bold';}); this.className='btn btn-sm btn-sz-orange rounded-3 px-3 fw-bold'; window.__pdSize='${esc(sz)}';">
+                    ${esc(sz)}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Color Selector -->
+            <div class="mb-3">
+              <div class="small fw-bold mb-1">Rangni tanlang:</div>
+              <div class="d-flex flex-wrap gap-2" id="pdColorButtons">
+                ${prod.colors.map((cl, i) => `
+                  <button type="button" class="btn btn-sm ${i === 0 ? 'btn-sz-blue' : 'btn-outline-secondary'} rounded-3 px-3 fw-semibold"
+                          onclick="document.querySelectorAll('#pdColorButtons button').forEach(b=>{b.className='btn btn-sm btn-outline-secondary rounded-3 px-3 fw-semibold';}); this.className='btn btn-sm btn-sz-blue rounded-3 px-3 fw-semibold'; window.__pdColor='${esc(cl)}';">
+                    <span class="color-swatch-dot me-1" style="background:${COLOR_HEX[cl] || '#ff5500'};width:11px;height:11px;"></span>${esc(cl)}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Quantity Stepper -->
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <span class="small fw-bold">Miqdori:</span>
+              <div class="input-group" style="width: 130px;">
+                <button class="btn btn-outline-secondary" type="button" onclick="const inp=document.getElementById('pdQtyInp'); inp.value=Math.max(1, Number(inp.value)-1);">-</button>
+                <input type="number" class="form-control text-center fw-bold" id="pdQtyInp" value="1" min="1" max="20">
+                <button class="btn btn-outline-secondary" type="button" onclick="const inp=document.getElementById('pdQtyInp'); inp.value=Number(inp.value)+1;">+</button>
+              </div>
+            </div>
+
+            <div class="d-flex gap-2 mb-4">
+              <button class="btn btn-sz-orange btn-lg w-50 fw-bold" onclick="addToCart(${prod.id}, window.__pdSize || '${esc(chosenSize)}', window.__pdColor || '${esc(chosenColor)}', Number(document.getElementById('pdQtyInp').value) || 1)">
+                <i class="bi bi-bag-plus-fill me-2"></i>Savatchaga qo'shish
+              </button>
+              <button class="btn btn-sz-blue btn-lg w-50 fw-bold" onclick="addToCart(${prod.id}, window.__pdSize || '${esc(chosenSize)}', window.__pdColor || '${esc(chosenColor)}', Number(document.getElementById('pdQtyInp').value) || 1); bootstrap.Modal.getInstance(document.getElementById('productDetailModal'))?.hide(); openCheckoutModal();">
+                Hozir xarid qilish
+              </button>
+            </div>
+
+            <!-- Sample Customer Reviews (Demo) -->
+            <div class="border-top pt-3">
+              <div class="small fw-bold mb-2">Xaridorlar sharhlari (Demo):</div>
+              <div class="p-2.5 rounded-3 border mb-2 small" style="background: var(--sz-surface-alt);">
+                <strong>Jasur K. (Demo):</strong> "Sifati a'lo darajada, o'lchami aniq tushdi."
+              </div>
+              <div class="p-2.5 rounded-3 border small" style="background: var(--sz-surface-alt);">
+                <strong>Dilshod M. (Demo):</strong> "Dizayni juda chiroyli, mashg'ulotlarda juda qulay."
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      window.__pdSize = chosenSize;
+      window.__pdColor = chosenColor;
+      new bootstrap.Modal(document.getElementById('productDetailModal')).show();
+    }
+
+    /* ========================================================================
+       11. SHOPPING CART (SAVATCHA) & CHECKOUT
+       ======================================================================== */
+    function addToCart(prodId, size = 'L', color = 'Qora', qty = 1) {
+      const prod = PRODUCTS_DATA.find(p => p.id === prodId);
+      if (!prod) return;
+
+      const existing = cartItems.find(i => i.id === prodId && i.size === size && i.color === color);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cartItems.push({
+          id: prod.id,
+          name: prod.name,
+          brand: prod.brand,
+          price: prod.price,
+          oldPrice: prod.oldPrice || prod.price,
+          img: prod.images[0],
+          size,
+          color,
+          qty
+        });
+      }
+
+      saveCartAndRefresh();
+      bumpCartBadge();
+      showSzToast(`${esc(prod.name)} savatchaga qo'shildi!`, "success");
+    }
+
+    function updateCartQty(index, delta) {
+      if (!cartItems[index]) return;
+      cartItems[index].qty += delta;
+      if (cartItems[index].qty <= 0) {
+        cartItems.splice(index, 1);
+      }
+      saveCartAndRefresh();
+    }
+
+    function removeCartItem(index) {
+      cartItems.splice(index, 1);
+      saveCartAndRefresh();
+      showSzToast("Mahsulot savatchadan o'chirildi", "info");
+    }
+
+    function saveCartAndRefresh() {
+      localStorage.setItem('sz_cart', JSON.stringify(cartItems));
+      updateBadges();
+      renderCartUI();
+    }
+
+    function bumpCartBadge() {
+      ['cartBtnDesk', 'cartBtnMob'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.remove('cart-bump');
+          void el.offsetWidth;
+          el.classList.add('cart-bump');
+        }
+      });
+    }
+
+    function updateBadges() {
+      const totalQty = cartItems.reduce((sum, item) => sum + item.qty, 0);
+      const dCart = document.getElementById('cartCountDesk');
+      const mCart = document.getElementById('cartCountMob');
+      if (dCart) dCart.textContent = totalQty;
+      if (mCart) mCart.textContent = totalQty;
+
+      const dFav = document.getElementById('favCountDesk');
+      const mFav = document.getElementById('favCountMob');
+      if (dFav) dFav.textContent = favoriteProdIds.length;
+      if (mFav) mFav.textContent = favoriteProdIds.length;
+    }
+
+    function renderCartUI() {
+      const body = document.getElementById('cartOffcanvasBody');
+      if (!body) return;
+
+      if (cartItems.length === 0) {
+        body.innerHTML = `
+          <div class="text-center my-auto py-5">
+            <i class="bi bi-bag-x fs-1 text-muted-sz"></i>
+            <h5 class="fw-bold mt-3">Savatchangiz bo'sh</h5>
+            <p class="small text-muted-med">Katalogdan o'zingizga yoqqan sport mahsulotlarini qo'shing.</p>
+            <button class="btn btn-sz-orange px-4" data-bs-dismiss="offcanvas" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">
+              Xaridni boshlash
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      let subtotalOld = 0;
+      let totalNow = 0;
+      cartItems.forEach(item => {
+        subtotalOld += (item.oldPrice || item.price) * item.qty;
+        totalNow += item.price * item.qty;
+      });
+      const savings = Math.max(0, subtotalOld - totalNow);
+
+      body.innerHTML = `
+        <div class="overflow-auto pe-1" style="max-height: 62vh;">
+          ${cartItems.map((item, idx) => `
+            <div class="d-flex gap-3 p-3 rounded-4 border mb-3" style="background: var(--sz-surface-alt);">
+              <img src="${item.img}" alt="${esc(item.name)}" style="width:72px;height:72px;object-fit:cover;border-radius:12px;" onerror="handleProdImgError(this, 'ITEM')">
+              <div class="flex-grow-1 min-w-0">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div class="fw-bold small text-truncate pe-2">${esc(item.name)}</div>
+                  <button class="btn btn-sm text-danger p-0" onclick="removeCartItem(${idx})"><i class="bi bi-trash"></i></button>
+                </div>
+                <div class="text-muted-sz" style="font-size:0.75rem;">${esc(item.brand)} • O'lcham: <strong>${esc(item.size)}</strong> • Rang: <strong>${esc(item.color)}</strong></div>
+                <div class="d-flex justify-content-between align-items-center mt-2">
+                  <div class="btn-group btn-group-sm">
+                    <button class="btn btn-outline-secondary" onclick="updateCartQty(${idx}, -1)">-</button>
+                    <button class="btn btn-outline-secondary disabled fw-bold">${item.qty}</button>
+                    <button class="btn btn-outline-secondary" onclick="updateCartQty(${idx}, 1)">+</button>
+                  </div>
+                  <div class="fw-bold small text-orange">${formatPriceUZS(item.price * item.qty)}</div>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="border-top pt-3 mt-3">
+          ${savings > 0 ? `<div class="d-flex justify-content-between small text-success fw-semibold mb-1"><span>Tejalgan summa (demo):</span><span>-${formatPriceUZS(savings)}</span></div>` : ''}
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="fw-bold">Jami summa:</span>
+            <span class="fs-5 fw-extrabold text-orange">${formatPriceUZS(totalNow)}</span>
+          </div>
+          <button class="btn btn-sz-orange btn-lg w-100 fw-bold" data-bs-dismiss="offcanvas" onclick="openCheckoutModal()">
+            Buyurtma berish (Checkout)
+          </button>
+        </div>
+      `;
+    }
+
+    function openCheckoutModal() {
+      if (cartItems.length === 0) {
+        showSzToast("Savatcha bo'sh! Avval mahsulot qo'shing.", "warning");
+        return;
+      }
+      const total = cartItems.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('coTotalSummary').textContent = formatPriceUZS(total);
+      if (szUser) {
+        document.getElementById('coFirstName').value = szUser.firstName || '';
+        document.getElementById('coLastName').value = szUser.lastName || '';
+        document.getElementById('coPhone').value = szUser.phone || '';
+        document.getElementById('coEmail').value = szUser.email || '';
+      }
+      new bootstrap.Modal(document.getElementById('checkoutModal')).show();
+    }
+
+    function submitCheckoutOrder(e) {
+      e.preventDefault();
+      const firstName = document.getElementById('coFirstName').value.trim();
+      const lastName = document.getElementById('coLastName').value.trim();
+      const phone = document.getElementById('coPhone').value.trim();
+      const email = document.getElementById('coEmail').value.trim();
+      const region = document.getElementById('coRegion').value;
+      const district = document.getElementById('coDistrict').value.trim();
+      const address = document.getElementById('coAddress').value.trim();
+      const deliveryMethod = document.getElementById('coDeliveryMethod').value;
+      const paymentMethod = document.getElementById('coPaymentMethod').value;
+
+      if (phone.replace(/\D/g, '').length < 9) {
+        showSzToast("Telefon raqamini to'g'ri kiriting!", "danger");
+        return;
+      }
+
+      const orderNum = "SZ-" + Math.floor(1000 + Math.random() * 9000);
+      const total = cartItems.reduce((s, i) => s + i.price * i.qty, 0);
+      const newOrder = {
+        orderNumber: orderNum,
+        date: new Date().toLocaleString('uz-UZ'),
+        customer: `${firstName} ${lastName}`,
+        phone,
+        email,
+        location: `${region}, ${district}, ${address}`,
+        deliveryMethod,
+        paymentMethod,
+        items: [...cartItems],
+        total,
+        status: "Buyurtma qabul qilindi (Demo)"
+      };
+
+      szOrders.unshift(newOrder);
+      localStorage.setItem('sz_orders', JSON.stringify(szOrders));
+
+      cartItems = [];
+      saveCartAndRefresh();
+      bootstrap.Modal.getInstance(document.getElementById('checkoutModal'))?.hide();
+      document.getElementById('checkoutForm').reset();
+
+      showSzToast(`Buyurtma #${orderNum} rasmiylashtirildi (Demo)! Jami: ${formatPriceUZS(total)}.`, "success");
+    }
+
+    /* ========================================================================
+       12. FAVORITES, AUTH & PROFILE
+       ======================================================================== */
+    function toggleProdFavorite(prodId) {
+      const idx = favoriteProdIds.indexOf(prodId);
+      if (idx === -1) {
+        favoriteProdIds.push(prodId);
+        showSzToast("Sevimlilarga qo'shildi ❤️", "success");
+      } else {
+        favoriteProdIds.splice(idx, 1);
+        showSzToast("Sevimlilardan o'chirildi", "info");
+      }
+      localStorage.setItem('sz_favorites', JSON.stringify(favoriteProdIds));
+      updateBadges();
+      renderNewCollections();
+      renderBestsellers();
+      applyProductFilters();
+      if (document.getElementById('favoritesModal').classList.contains('show')) {
+        openFavoritesModal();
+      }
+    }
+
+    function openFavoritesModal() {
+      const grid = document.getElementById('favoritesModalGrid');
+      const favs = PRODUCTS_DATA.filter(p => favoriteProdIds.includes(p.id));
+      grid.innerHTML = favs.length === 0
+        ? `<div class="col-12 text-center py-4 text-muted-med">Sevimli mahsulotlar hali tanlanmagan.</div>`
+        : favs.map(p => createProductCardHTML(p, 'col-12 col-sm-6 col-lg-4')).join('');
+      new bootstrap.Modal(document.getElementById('favoritesModal')).show();
+    }
+
+    function openAuthOrProfile() {
+      if (szUser) {
+        renderSzProfileModal();
+        new bootstrap.Modal(document.getElementById('szProfileModal')).show();
+      } else {
+        new bootstrap.Modal(document.getElementById('szAuthModal')).show();
+      }
+    }
+
+    function switchSzAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('szTabLogin').classList.toggle('active', isLogin);
+      document.getElementById('szTabRegister').classList.toggle('active', !isLogin);
+      document.getElementById('szLoginForm').classList.toggle('d-none', !isLogin);
+      document.getElementById('szRegisterForm').classList.toggle('d-none', isLogin);
+    }
+
+    function toggleSzPass(id, btn) {
+      const inp = document.getElementById(id);
+      const isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      btn.innerHTML = `<i class="bi ${isPass ? 'bi-eye-slash' : 'bi-eye'}"></i>`;
+    }
+
+    function handleSzLogin(e) {
+      e.preventDefault();
+      const idVal = document.getElementById('szLoginId').value.trim();
+      szUser = {
+        firstName: "Foydalanuvchi",
+        lastName: "SPORT ZONE",
+        phone: idVal.includes('@') ? "+998 90 123 45 67" : idVal,
+        email: idVal.includes('@') ? idVal : "member@sportzone.uz"
+      };
+      localStorage.setItem('sz_user', JSON.stringify(szUser));
+      updateSzAuthBtn();
+      bootstrap.Modal.getInstance(document.getElementById('szAuthModal'))?.hide();
+      showSzToast(`Xush kelibsiz, ${esc(szUser.firstName)}!`, "success");
+    }
+
+    function handleSzRegister(e) {
+      e.preventDefault();
+      const p1 = document.getElementById('szRegPass').value;
+      const p2 = document.getElementById('szRegPassConf').value;
+      if (p1 !== p2) {
+        showSzToast("Parollar mos kelmadi!", "danger");
+        return;
+      }
+      szUser = {
+        firstName: document.getElementById('szRegFirst').value.trim(),
+        lastName: document.getElementById('szRegLast').value.trim(),
+        phone: document.getElementById('szRegPhone').value.trim(),
+        email: document.getElementById('szRegEmail').value.trim()
+      };
+      localStorage.setItem('sz_user', JSON.stringify(szUser));
+      updateSzAuthBtn();
+      bootstrap.Modal.getInstance(document.getElementById('szAuthModal'))?.hide();
+      showSzToast("Ro'yxatdan o'tish muvaffaqiyatli yakunlandi!", "success");
+    }
+
+    function updateSzAuthBtn() {
+      const btn = document.getElementById('szAuthBtn');
+      if (!btn) return;
+      btn.innerHTML = szUser
+        ? `<i class="bi bi-person-check-fill me-1"></i> ${esc(szUser.firstName)}`
+        : `<i class="bi bi-person-circle me-1"></i> ${t('nav_login')}`;
+    }
+
+    function renderSzProfileModal() {
+      if (!szUser) return;
+      document.getElementById('szProfileModalBody').innerHTML = `
+        <div class="p-3 rounded-4 border mb-4 d-flex justify-content-between align-items-center" style="background: var(--sz-surface-alt);">
+          <div>
+            <h5 class="fw-bold mb-0">${esc(szUser.firstName)} ${esc(szUser.lastName)}</h5>
+            <div class="small text-muted-med">${esc(szUser.phone)} • ${esc(szUser.email)}</div>
+          </div>
+          <button class="btn btn-sm btn-outline-danger rounded-3" onclick="szLogout()">Chiqish</button>
+        </div>
+        <h6 class="fw-bold mb-3">Buyurtmalar tarixi (Demo: ${szOrders.length})</h6>
+        ${szOrders.length === 0
+          ? `<div class="text-center py-4 text-muted-med small">Hali buyurtmalar rasmiylashtirilmagan.</div>`
+          : szOrders.map(o => `
+            <div class="p-3 rounded-3 border mb-2 small">
+              <div class="d-flex justify-content-between fw-bold">
+                <span>Buyurtma #${esc(o.orderNumber)}</span>
+                <span class="text-orange">${formatPriceUZS(o.total)}</span>
+              </div>
+              <div class="text-muted-med">${esc(o.date)} • ${esc(o.deliveryMethod)} • ${esc(o.status)}</div>
+            </div>
+          `).join('')
+        }
+      `;
+    }
+
+    function szLogout() {
+      szUser = null;
+      localStorage.removeItem('sz_user');
+      updateSzAuthBtn();
+      bootstrap.Modal.getInstance(document.getElementById('szProfileModal'))?.hide();
+      showSzToast("Profildan chiqdingiz", "info");
+    }
+
+    /* ========================================================================
+       13. COUNTDOWN TIMER, ORDER TRACKER, TESTIMONIALS, FAQ & CONTACT
+       ======================================================================== */
+    function startCountdownTimer() {
+      let totalSeconds = (2 * 86400) + (14 * 3600) + (38 * 60) + 45;
+      setInterval(() => {
+        if (totalSeconds <= 0) totalSeconds = 86400;
+        totalSeconds--;
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const mins = Math.floor((totalSeconds % 3600) / 60);
+        const secs = totalSeconds % 60;
+        document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+        document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+      }, 1000);
+    }
+
+    function trackDemoOrder() {
+      const code = document.getElementById('trackOrderInput').value.trim() || 'SZ-1048';
+      const found = szOrders.find(o => o.orderNumber.toLowerCase() === code.toLowerCase());
+      if (found) {
+        setDemoTrackerStage(0, found.orderNumber);
+      } else {
+        setDemoTrackerStage(2, code.toUpperCase());
+      }
+    }
+
+    function setDemoTrackerStage(stageIdx, orderCode = 'SZ-1048') {
+      const stages = [
+        { label: "Buyurtma qabul qilindi", pct: "25%" },
+        { label: "Tayyorlanmoqda", pct: "50%" },
+        { label: "Yo'lda", pct: "75%" },
+        { label: "Yetkazib berildi", pct: "100%" }
+      ];
+      const st = stages[stageIdx] || stages[0];
+      document.getElementById('trackerProgressBar').style.width = st.pct;
+      document.getElementById('trackerStatusLabel').textContent = `Holat: ${st.label} (Demo buyurtma #${orderCode})`;
+    }
+
+    function renderSzTestimonials() {
+      const items = [
+        { name: "Timur Xasanov (Demo)", prod: "Nike Air Max 270 React", rating: 5, text: "Krossovka juda yengil va qulay, dizayni ham zo'r." },
+        { name: "Aziza Karimova (Demo)", prod: "Under Armour Motion Komplekt", rating: 5, text: "Zal mashg'ulotlarida matosi umuman noqulaylik tug'dirmaydi." },
+        { name: "Bobur Rustamov (Demo)", prod: "Adidas Predator Butsalari", rating: 5, text: "Maydonda to'pni sezish va zarba berish juda qulay." }
+      ];
+      document.getElementById('szTestimonialsInner').innerHTML = items.map((it, idx) => `
+        <div class="carousel-item ${idx === 0 ? 'active' : ''}">
+          <div class="p-3 rounded-4 border" style="background: var(--sz-surface-alt);">
+            <div class="text-warning small mb-1">${'<i class="bi bi-star-fill me-1"></i>'.repeat(it.rating)}</div>
+            <p class="small mb-2 fst-italic">"${esc(it.text)}"</p>
+            <div class="fw-bold small">${esc(it.name)} <span class="text-info fw-normal">• ${esc(it.prod)}</span></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderSzFAQ() {
+      const faqs = [
+        { q: "Mahsulotlarni qanday xarid qilaman?", a: "Mahsulotdagi 'Savatchaga' yoki 'Batafsil' tugmasini bosing, o'lcham va rangni tanlang hamda savatcha orqali buyurtma bering." },
+        { q: "Yetkazib berish qancha vaqt oladi?", a: "Toshkent bo'ylab 1–24 soat, viloyatlarga esa 1–3 ish kuni ichida (demo ma'lumot)." },
+        { q: "O'lchamni qanday tanlash mumkin?", a: "Har bir krossovka va kiyim kartochkasida mavjud o'lchamlar (S–XL yoki 40–44) ko'rsatilgan." },
+        { q: "Mahsulotni qaytarish mumkinmi?", a: "Qadoqlash buzilmagan va foydalanilmagan mahsulotlarni qaytarish shartlariga muvofiq qaytarish mumkin." },
+        { q: "Chegirmalar qanday ishlaydi?", a: "Eski narx ustiga chiziq tortilib, chegirma foizi va yangi narx ko'rsatiladi (saytdagi aksiyalar demo sifatida berilgan)." },
+        { q: "Buyurtmani qanday kuzataman?", a: "'Yetkazib berish' bo'limidagi kuzatuv oynasi yoki shaxsiy kabinetdagi buyurtmalar tarixi orqali kuzatishingiz mumkin." }
+      ];
+      document.getElementById('szFaqAccordion').innerHTML = faqs.map((f, idx) => `
+        <div class="accordion-item border rounded-3 mb-2 overflow-hidden">
+          <h2 class="accordion-header">
+            <button class="accordion-button ${idx === 0 ? '' : 'collapsed'} fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#szFaq${idx}">${esc(f.q)}</button>
+          </h2>
+          <div id="szFaq${idx}" class="accordion-collapse collapse ${idx === 0 ? 'show' : ''}" data-bs-parent="#szFaqAccordion">
+            <div class="accordion-body small text-muted-med">${esc(f.a)}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function submitSzContact(e) {
+      e.preventDefault();
+      const phone = document.getElementById('szCPhone').value.trim();
+      if (phone.replace(/\D/g, '').length < 9) {
+        showSzToast("Telefon raqamini to'g'ri kiriting!", "danger");
+        return;
+      }
+      document.getElementById('szContactForm').reset();
+      showSzToast("Xabaringiz yuborildi! Tez orada siz bilan bog'lanamiz.", "success");
+    }
+
+    function showSzToast(msg, type = 'info') {
+      const container = document.getElementById('szToastContainer');
+      const id = 'sz-toast-' + Date.now();
+      const bg = {
+        success: 'bg-success text-white',
+        danger: 'bg-danger text-white',
+        warning: 'bg-warning text-dark',
+        info: 'bg-primary text-white'
+      }[type] || 'bg-primary text-white';
+
+      container.insertAdjacentHTML('beforeend', `
+        <div id="${id}" class="toast align-items-center ${bg} border-0 rounded-4 shadow-lg mb-2" role="alert">
+          <div class="d-flex">
+            <div class="toast-body fw-semibold small">${esc(msg)}</div>
+            <button type="button" class="btn-close ${type === 'warning' ? '' : 'btn-close-white'} me-2 m-auto" data-bs-dismiss="toast"></button>
+          </div>
+        </div>
+      `);
+      const el = document.getElementById(id);
+      const bsT = new bootstrap.Toast(el, { delay: 4200 });
+      bsT.show();
+      el.addEventListener('hidden.bs.toast', () => el.remove());
+    }
+  </script>
+</body>
+</html>
